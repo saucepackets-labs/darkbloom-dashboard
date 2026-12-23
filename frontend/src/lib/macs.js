@@ -9,6 +9,9 @@ export const pickMacs = (T, home) => {
   return M && Array.isArray(M.macs) && M.macs.length > 1 ? M : null;
 };
 
+// Whose payoff it is: pay is counted for the whole account, so with several Macs it's everyone's.
+export const payoffWho = (home, name, T = null) => (pickMacs(T, home) ? "All Macs" : name);
+
 // What a Mac is doing, from Darkbloom's public list. That list can't see a Sandbox job: a Mac with
 // no model loaded may be running one, so it is never called a fault. `here`: this Mac's live state.
 export function macState(m, nowS, listAt, here = null) {

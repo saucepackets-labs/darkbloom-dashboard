@@ -95,6 +95,11 @@ test("test_per_day_in_the_first_week", () => {
   assert.equal(t(40), "$1.29");    // a full week: $9 / 7
   assert.equal(t(undefined), "$1.29");
 });
+test("with several Macs the payoff is everyone's", () => {
+  const lbl = (macs) => by(kpiTiles(home({ payoff: { price: 100, pct: 5, pace: {} }, macs: { macs } }), live(), NOW, F)).payoff.lbl;
+  assert.equal(lbl([{ key: "mac-1" }]), "Studio payoff");
+  assert.equal(lbl([{ key: "mac-1" }, { key: "mac-2" }]), "All Macs payoff");
+});
 test("test_no_price_no_payoff_tile", () => {
   const ts = kpiTiles(home({ payoff: { price: null, pct: null, pace: { per_day_7d: 2, days_left_7d: null } } }), live(), NOW, F);
   assert.ok(!ts.some((t) => t.key === "payoff"));

@@ -12,6 +12,7 @@ import { earningsTiles, earningsSparks } from "../lib/tiles.js";
 import { dayRows, sourceRows } from "../lib/days.js";
 import { MAC } from "../lib/mac.js";
 import { payoffRows, paceNote, span } from "../lib/payoff.js";
+import { payoffWho } from "../lib/macs.js";
 import { groupChanges, chartMarks, inDayRows } from "../lib/events.js";
 import { freshTotals } from "../lib/fresh.js";
 import { useFile, useNarrow } from "../lib/data.js";
@@ -336,7 +337,7 @@ function Payoff({ home, e, balance }) {
   const when = (days) => new Date((srvNow() + days * 86400) * 1000).toLocaleDateString([], { month: "short", year: "numeric" });
   const cost = home.power && home.power.cost_day;
   return (
-    <div className="card"><h2><span>Payoff</span><span className="aside">{MAC.name} · {usd(P.price, 0)}</span></h2>
+    <div className="card"><h2><span>Payoff</span><span className="aside">{payoffWho(home, MAC.name)} · {usd(P.price, 0)}</span></h2>
       <div className="cal-total" style={{ fontSize: 26 }}>{P.pct}%</div>
       <div className="kpi-bar" style={{ height: 8, margin: "10px 0 8px" }}><i style={{ width: `${Math.min(100, Math.max(1, P.pct))}%` }} /></div>
       <div className="small muted" style={{ marginBottom: 12 }}>{usd(P.earned)} earned{r.left > 0 ? ` · ${usd(r.left)} to go` : " · paid off"}</div>

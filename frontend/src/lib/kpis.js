@@ -3,6 +3,7 @@
 // totals win while they're fresh). note: up to three lines; more: what a tap or hover opens.
 import { freshTotals } from "./fresh.js";
 import { span, spanRange } from "./payoff.js";
+import { payoffWho } from "./macs.js";
 import { MAC } from "./mac.js";
 const SIGN = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n) + "%";
 const QUIET_S = 600;   // Last request turns amber after 10 quiet minutes with a model loaded
@@ -69,6 +70,6 @@ export function kpiTiles(home, live, nowS, { usd, usdSmart, mins }, day) {
       note: bench ? `24 h · benchmark ${usdSmart(bench.usd_per_hour)}/h` : "24 h", tone: "", more: bench && bench.label ? `Benchmark: ${bench.label}` : undefined },
     { key: "last", lbl: "Last request", ...last },
     // only with a price in goals.json (2026-12-23)
-    ...(Number.isFinite(P.pct) ? [{ key: "payoff", lbl: `${MAC.name} payoff`, val: P.pct + "%", bar: P.pct, note: payNote, tone: "", more: payMore }] : []),
+    ...(Number.isFinite(P.pct) ? [{ key: "payoff", lbl: `${payoffWho(H, MAC.name, T)} payoff`, val: P.pct + "%", bar: P.pct, note: payNote, tone: "", more: payMore }] : []),
   ];
 }

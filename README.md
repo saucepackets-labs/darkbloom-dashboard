@@ -129,12 +129,25 @@ the dashboard over Tailscale, close that as well (above).
 `settings.json` is yours: updates never touch it. The list of settings is at the top of `backend/settings.py`. After a change,
 run `python3 ~/darkbloom-dash/backend/settings.py check`. A setting with a mistake in it is ignored and named.
 
-Prices are set with a command. `studio_price` turns on the "paid off" line. Pay is counted for the whole account, so
-enter what **all** your Macs cost together. Pay from before the install isn't counted:
+### Payoff (optional)
+
+The dashboard can show how much of your Macs' price they have earned back, and when they will be paid off. It's off
+until you enter a price. Pay is counted for the whole account, so enter what **all** your Macs cost together. Pay from
+before the install isn't counted:
 
 ```bash
 python3 ~/darkbloom-dash/backend/settings.py goal studio_price 16000
 ```
+
+To also see how close you are to buying another Mac, enter its price:
+
+```bash
+python3 ~/darkbloom-dash/backend/settings.py goal second_mac_price 4000
+```
+
+Set either one to `0` to turn it off again.
+
+### Add-ons
 
 Everything under `addons` is off, and this guide doesn't cover it. Leave `control` off if anything else manages your
 Macs: it lets the dashboard restart Darkbloom and load models.
@@ -159,7 +172,7 @@ Run `python3 ~/darkbloom-dash/doctor.py` first.
 - Don't read or print `~/.darkbloom/auth_token`. Don't use `sudo`. Don't edit files in the folder other than
   `settings.json`: an update refuses to run over edited files.
 - Ask the owner first about: the electricity price, names for the Macs, opening it over Tailscale and for which
-  logins, and anything under `addons`.
+  logins, whether to show payoff, and anything under `addons`.
 
 ## What is where
 

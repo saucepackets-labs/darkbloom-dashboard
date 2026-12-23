@@ -165,7 +165,7 @@ export function roomView({ home, live, sandbox, market, nowS, today, waited = 20
     const like = rowsMacs.filter((r) => mine && r.rawModel && sameModel(mine.model, r.rawModel));
     if (net.model) net.model.mine = Math.max(1, like.length);
     if (net.sandbox) net.sandbox.mine = mac.sandbox ? 1 : 0;
-    if (payoff) payoff.text = payoff.text.replace(MAC.name, "Macs");
+    if (payoff) payoff.text = payoff.text.replace(MAC.name, "All Macs");
   }
 
   return {
