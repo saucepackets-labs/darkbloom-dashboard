@@ -8,7 +8,7 @@ name and the Sandbox add-on are found on the Mac itself unless the file says oth
   name            shown in the header and on Home, e.g. "Studio"
   address         where the dashboard is opened from other devices, e.g. "https://my-mac.example.ts.net/"
   users           Tailscale logins that may open it (added to the old control-users file)
-  local_view      open it on this Mac itself without a login (http://localhost:8790), looking only
+  local_view      open it on this Mac itself without a login (http://localhost:8790); no Control there
   web_dir         where the page files go
   service_prefix  start of the names of its background jobs
   leaderboard_name  your own name on Darkbloom's leaderboard; followed on Earnings with leaderboard_label
@@ -23,6 +23,7 @@ name and the Sandbox add-on are found on the Mac itself unless the file says oth
 
 Shell scripts read one value with: python3 settings.py get addons.control
 Prices are in goals.json: python3 settings.py goal kwh_rate 0.15   (what a kWh costs you)
+Names and prices can also be changed on the System page (editable and save_page, below).
 """
 import json
 import os
@@ -166,8 +167,12 @@ def _out(args):
         return ""
 
 
+def found_name():
+    return _once("name", lambda: _out(["/usr/sbin/scutil", "--get", "ComputerName"])) or "Mac"
+
+
 def name():
-    return get("name") or _once("name", lambda: _out(["/usr/sbin/scutil", "--get", "ComputerName"])) or "Mac"
+    return get("name") or found_name()
 
 
 def chip():
@@ -226,8 +231,121 @@ def for_page():
                        "backups": bool(addon("backups")), "helper": bool(addon("helper"))}}
 
 
+def _read(p, base):
+    """A JSON object over base. A missing file is just base; one that can't be read raises, so it's never overwritten."""
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            got = json.load(f)
+        if not isinstance(got, dict):
+            raise TypeError("%s isn't a list of settings" % os.path.basename(p))
+        base.update(got)
+    return base
+
+
+def _write(p, val):
+    """Whole or not at all, and readable by this user only."""
+    with open(os.open(p + ".new", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w", encoding="utf-8") as f:
+        json.dump(val, f, indent=2, ensure_ascii=False)
+    os.replace(p + ".new", p)
+
+
+def goals_path():
+    return os.path.join(dash_dir(), "goals.json")
+
+
+def save_goals(new):
+    """These values in goals.json, which the collector and a helper agent share. Nothing else in it changes."""
+    goals = _read(goals_path(), dict(GOAL_DEFAULTS))
+    goals.update({k: int(n) if isinstance(n, float) and n == int(n) else n for k, n in new.items()})
+    _write(goals_path(), goals)
+    return goals
+
+
+# ---------- what the pages may edit ----------
+# Only what changes how things look. Who may open the dashboard, its address, folders and add-ons stay
+# in the file: everyone who may look can save these, and must not be able to let anyone in or switch Control on.
+PAGE_PRICES = {"studio_price": 1e6, "second_mac_price": 1e6, "kwh_rate": 10}     # each below this
+PAGE_NAMES = ("name", "leaderboard_name", "leaderboard_label")
+
+
+def editable():
+    """The values the pages' Settings form starts from."""
+    goals, s = _read(goals_path(), dict(GOAL_DEFAULTS)), _load()[0]
+    b = goals.get("benchmark") if isinstance(goals.get("benchmark"), dict) else {}
+    return dict({k: goals.get(k) for k in PAGE_PRICES}, **{k: s[k] for k in PAGE_NAMES}, found_name=found_name(),
+                benchmark={"usd_per_hour": b.get("usd_per_hour"), "label": b.get("label")},
+                macs=s["macs"], drives={d["key"]: d["name"] for d in s["drives"]})
+
+
+def _num(v, below):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v < below
+
+
+def _text(v, most=40):
+    if not isinstance(v, str) or len(v.strip()) > most or not v.isprintable():
+        raise ValueError("A name can be up to %d characters, on one line." % most)
+    return v.strip()
+
+
+def save_page(body):
+    """Save what the form sent, all of it or nothing. ValueError says what's wrong with it, for the person."""
+    if not body:
+        raise ValueError("There was nothing to save.")
+    goals, raw = {}, _read(path(), {})
+    now, touched = check(raw)[0], False
+    for k, v in body.items():
+        if k in PAGE_PRICES:
+            if not _num(v, PAGE_PRICES[k]):
+                raise ValueError("The electricity price is in dollars per kWh, like 0.15." if k == "kwh_rate" else "That price can't be used.")
+            goals[k] = v
+        elif k == "benchmark" and isinstance(v, dict) and set(v) == {"usd_per_hour", "label"}:
+            if not _num(v["usd_per_hour"], 1000):
+                raise ValueError("The benchmark is in dollars per hour, like 0.085.")
+            goals[k] = {"usd_per_hour": v["usd_per_hour"], "label": _text(v["label"], 80)}
+        elif k in PAGE_NAMES:
+            raw[k], touched = _text(v) or None, True
+        elif k == "macs" and isinstance(v, dict):
+            names = dict(now["macs"])
+            for key, n in v.items():
+                n = _text(n)
+                if not re.fullmatch(r"mac-[0-9]{1,4}", key):
+                    raise ValueError("That Mac isn't known.")
+                # entries sharing a name are one Mac with an old ID (macs.py): they're renamed together
+                same = [x for x in names if key in names and names[x] == names[key]] or [key]
+                for x in same:
+                    names.pop(x, None)
+                    if n:
+                        names[x] = n
+            raw[k], touched = names, True
+        elif k == "drives" and isinstance(v, dict):
+            for key, n in v.items():
+                d = next((d for d in raw.get("drives") or [] if isinstance(d, dict) and d.get("key") == key), None)
+                if not d or not _text(n):
+                    raise ValueError("A drive needs a name.")
+                d["name"], touched = _text(n), True
+        else:
+            raise ValueError("That can't be changed here.")
+    if "macs" in body or "name" in body:
+        # two Macs with one name would be shown, and paid, as one (entries that shared a name before are one Mac)
+        new, old = check(raw)[0], now["macs"]
+        mine, was = new["name"] or found_name(), now["name"] or found_name()
+        changed = [k for k, n in new["macs"].items() if old.get(k) != n]
+        group = lambda k: old.get(k) or k
+        if any(n == new["macs"][k] and group(o) != group(k) for k in changed for o, n in new["macs"].items()) \
+                or any(new["macs"][k] == mine for k in changed) or (mine != was and mine in new["macs"].values()):
+            raise ValueError("Two Macs can't have the same name.")
+    if "benchmark" in goals:
+        old = _read(goals_path(), {}).get("benchmark")
+        if isinstance(old, dict) and {x: old.get(x) for x in goals["benchmark"]} == goals["benchmark"]:
+            del goals["benchmark"]             # unchanged: keep where it came from
+    if goals:
+        save_goals(goals)
+    if touched:
+        _write(path(), raw)
+    return editable()
+
+
 def set_goal(key, val):
-    """One number in goals.json, which the collector and a helper agent share. Nothing else in it changes."""
     try:
         n = float(val)
         ok = key in GOALS and 0 <= n < 1e6
@@ -236,18 +354,11 @@ def set_goal(key, val):
     if not ok:
         print("usage: settings.py goal <%s> <number>" % "|".join(GOALS), file=sys.stderr)
         return 2
-    p, goals = os.path.join(dash_dir(), "goals.json"), dict(GOAL_DEFAULTS)
-    if os.path.exists(p):
-        try:
-            with open(p, encoding="utf-8") as f:
-                goals.update(json.load(f))
-        except (OSError, ValueError, TypeError) as e:
-            print("goals.json can't be read, so it was left alone: %s" % e, file=sys.stderr)
-            return 1
-    goals[key] = int(n) if n == int(n) else n
-    with open(p + ".new", "w", encoding="utf-8") as f:
-        json.dump(goals, f, indent=2)
-    os.replace(p + ".new", p)
+    try:
+        goals = save_goals({key: n})
+    except (OSError, ValueError, TypeError) as e:
+        print("goals.json can't be read, so it was left alone: %s" % e, file=sys.stderr)
+        return 1
     print("%s = %s" % (key, goals[key]))
     return 0
 

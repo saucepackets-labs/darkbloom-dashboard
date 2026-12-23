@@ -246,6 +246,20 @@ button.b svg { width: 14px; height: 14px; flex: none; }
 .dlg .btns { justify-content: flex-end; }
 @media (prefers-reduced-motion: reduce) { .dlg { transition-property: opacity; } }
 
+/* Settings form: the boxes scroll, the title and buttons stay. */
+.dlg.set { width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); display: flex; flex-direction: column; }
+.dlg.set form { display: flex; flex-direction: column; min-height: 0; }
+.set-body { overflow-y: auto; overscroll-behavior: contain; margin: 0 -22px; padding: 2px 22px; }
+.set fieldset { border: 0; margin: 0 0 18px; padding: 0; min-width: 0; display: grid; gap: 14px; }
+.set legend { padding: 0; margin: 0 0 10px; font: 600 13.5px/1.3 var(--font); color: var(--muted); }
+.set-f { min-width: 0; } .set-f label { display: block; font-size: 13.5px; font-weight: 500; margin-bottom: 5px; }
+.set-f input { box-sizing: border-box; width: 100%; height: 38px; padding: 0 11px; font: 400 14px/1 var(--font); color: var(--text); background: var(--bg); border: 1px solid var(--line-2); border-radius: var(--r-sm); font-variant-numeric: tabular-nums; }
+.set-f input::placeholder { color: var(--faint); opacity: 1; }
+.set-f input[aria-invalid] { border-color: var(--warn); }
+.set-f .small, .set-bad { margin-top: 5px; } .set-bad { color: var(--warn); font-size: 12.5px; }
+.set .btns { padding-top: 14px; }
+@media (pointer: coarse) { .set-f input { height: 44px; font-size: 16px; } }
+
 /* Popover + tooltip (base-ui): grow from the trigger, 150 ms ease-out. */
 .pop-pos, .tip-pos, .sel-pos { z-index: 30; outline: 0; }
 .pop { width: min(360px, calc(100vw - 24px)); background: var(--card); color: var(--text); border: 1px solid var(--line-2); border-radius: 4px; box-shadow: var(--shadow-pop); padding: 14px 16px; font-size: 13.5px; transform-origin: var(--transform-origin); transition: opacity 150ms var(--ease-out), scale 150ms var(--ease-out); outline: 0; }
@@ -606,6 +620,11 @@ a:not([class]) { text-decoration: underline; text-decoration-color: var(--line-2
 @media (min-width: 1700px) and (max-height: 820px) { header.app .pill { max-width: 420px; } }
 .pop .foot a { white-space: nowrap; flex: none; }
 @media (min-width: 1700px) and (max-height: 820px) { .pop, .dlg, .tip, .sel-pop { zoom: 1.4; } }
+/* The Settings form there: zoom enlarges vh too, and columns save scrolling. */
+@media (min-width: 1700px) and (max-height: 820px) {
+  .dlg.set { width: min(1000px, calc((100vw - 32px) / 1.4)); max-height: calc((100dvh - 32px) / 1.4); }
+  .set fieldset { grid-template-columns: repeat(3, minmax(0, 1fr)); } .set legend { grid-column: 1 / -1; }
+}
 
 /* ---------- live panels at the top of Sandbox and System (2026-12-23) ---------- */
 .lv { --c: var(--sb); } .lv.inf { --c: var(--inf); } .lv.run { box-shadow: inset 3px 0 0 var(--c); }

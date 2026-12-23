@@ -126,6 +126,100 @@ class Scores(unittest.TestCase):
         self.assertEqual(server.read_jsonl_tail("/nonexistent", 5), [])
 
 
+class PageSettings(unittest.TestCase):
+    """Names and prices from the pages (2026-12-23): anyone who may look can set them; nothing else opens up."""
+
+    def setUp(self):
+        self.G, self.S = os.path.join(DASH, "goals.json"), os.path.join(TMP.name, "page-settings.json")
+        self.write(self.G, {"studio_price": 4000, "kwh_rate": 0.15, "benchmark": {"usd_per_hour": 0.085, "label": "Best", "source": "a week"}})
+        self.write(self.S, {"name": "Studio", "users": [OWNER], "addons": {"control": True}, "macs": {"mac-2": "Rack", "mac-3": "Rack", "mac-4": "Attic"},
+                            "drives": [{"key": "external", "name": "Vault", "path": "/Volumes/Vault"}], "later": 1})
+        env = mock.patch.dict(os.environ, DASH_SETTINGS=self.S)
+        env.start()
+        self.addCleanup(env.stop)
+        self.addCleanup(lambda: os.path.exists(self.G) and os.remove(self.G))
+
+    def write(self, p, v):
+        with open(p, "w") as f:
+            f.write(v if isinstance(v, str) else json.dumps(v))
+
+    def read(self, p):
+        with open(p) as f:
+            return json.load(f)
+
+    def save(self, body, user=OWNER, **headers):
+        h = {"Content-Type": "application/json", "X-Studio-Control": "1", **{k.replace("_", "-"): v for k, v in headers.items()}}
+        st, _, b = req("POST", "/api/settings", user=user, body=json.dumps(body), headers=h)
+        return st, json.loads(b)
+
+    def test_prices_from_a_look_only_device(self):
+        st, _, b = req("GET", "/api/settings", headers={"X-Forwarded-For": SERVER})
+        d = json.loads(b)
+        self.assertEqual((st, d["studio_price"], d["second_mac_price"], d["name"], d["drives"]), (200, 4000, None, "Studio", {"external": "Vault"}))
+        self.assertNotIn("users", d)
+        st, d = self.save({"studio_price": 5090.5, "second_mac_price": 0, "kwh_rate": 0.2}, X_Forwarded_For=SERVER)
+        self.assertEqual((st, d["studio_price"], d["second_mac_price"], d["kwh_rate"]), (200, 5090.5, 0, 0.2))
+        g = self.read(self.G)
+        self.assertEqual((g["benchmark"]["source"], g["watts"]), ("a week", 150))
+
+    def test_names_leave_the_rest_alone(self):
+        before = self.read(self.S)
+        st, d = self.save({"name": " Den \u201cMac\u201d ", "leaderboard_name": "Quiet Otter", "drives": {"external": "Big disk"}, "macs": {"mac-4": "", "mac-5": "Shed"}})
+        self.assertEqual((st, d["name"], d["macs"]), (200, "Den \u201cMac\u201d", {"mac-2": "Rack", "mac-3": "Rack", "mac-5": "Shed"}))
+        s = self.read(self.S)
+        self.assertEqual((s["leaderboard_name"], s["drives"]), ("Quiet Otter", [{"key": "external", "name": "Big disk", "path": "/Volumes/Vault"}]))
+        self.assertEqual({k: s[k] for k in ("users", "addons", "later")}, {k: before[k] for k in ("users", "addons", "later")})
+        self.assertEqual(os.stat(self.S).st_mode & 0o777, 0o600)
+        self.assertIsNone(self.save({"name": ""})[1]["name"])            # back to the Mac's own name
+
+    def test_one_mac_with_an_old_id_is_renamed_whole(self):
+        self.assertEqual(self.save({"macs": {"mac-3": "Cellar"}})[1]["macs"], {"mac-2": "Cellar", "mac-3": "Cellar", "mac-4": "Attic"})
+
+    def test_two_macs_cant_share_a_name(self):
+        for bad in ({"macs": {"mac-5": "Attic"}}, {"macs": {"mac-4": "Rack"}}, {"macs": {"mac-5": "Studio"}}, {"name": "Attic"}, {"macs": {"mac-6": "New", "mac-7": "New"}}):
+            self.assertEqual(self.save(bad), (400, {"error": "Two Macs can't have the same name."}), bad)
+        self.assertEqual(self.save({"name": "Studio", "macs": {"mac-2": "Rack", "mac-4": "Attic"}})[0], 200)     # as it was
+
+    def test_benchmark(self):
+        self.save({"benchmark": {"usd_per_hour": 0.085, "label": "Best"}, "kwh_rate": 0.3})
+        self.assertEqual(self.read(self.G)["benchmark"]["source"], "a week")     # not changed, so it keeps where it came from
+        self.save({"benchmark": {"usd_per_hour": 0.1, "label": "Mine"}})
+        self.assertEqual(self.read(self.G)["benchmark"], {"usd_per_hour": 0.1, "label": "Mine"})
+
+    def test_works_with_control_off(self):
+        self.write(self.S, {"users": [OWNER]})
+        self.assertEqual(self.save({"studio_price": 1})[0], 200)
+        self.assertEqual(post("refresh")[0], 403)
+
+    def test_one_bad_value_saves_nothing(self):
+        before = self.read(self.G), self.read(self.S)
+        for bad in ({"studio_price": -1}, {"studio_price": "12"}, {"studio_price": True}, {"studio_price": None}, {"studio_price": 1e6}, {"kwh_rate": 15},
+                    {"watts": 5}, {"benchmark": 1}, {"benchmark": {"usd_per_hour": 1}}, {}, [1], {"studio_price": 9, "kwh_rate": float("nan")},
+                    {"name": "x" * 41}, {"name": "a\nb"}, {"name": 5}, {"macs": {"../x": "a"}}, {"drives": {"external": ""}}, {"drives": {"other": "x"}},
+                    {"studio_price": 9, "users": ["me@evil.example.com"]}, {"addons": {"control": True}}, {"address": "https://evil.example.com"},
+                    {"web_dir": "/tmp"}, {"local_view": True}, {"service_prefix": "x"}):
+            self.assertEqual(self.save(bad)[0], 400, bad)
+        self.assertEqual((self.read(self.G), self.read(self.S)), before)
+
+    def test_only_our_own_page_and_people(self):
+        before = self.read(self.G)
+        self.assertEqual(self.save({"studio_price": 1}, user="someone@else")[0], 403)
+        self.assertEqual(self.save({"studio_price": 1}, user=None)[0], 403)
+        self.assertEqual(self.save({"studio_price": 1}, Origin="https://evil.example.com")[0], 403)
+        self.assertEqual(self.save({"studio_price": 1}, X_Studio_Control="")[0], 400)
+        self.assertEqual(self.save({"studio_price": 1}, Content_Type="text/plain")[0], 400)
+        self.assertEqual(self.read(self.G), before)
+
+    def test_files_it_cant_read_are_left_alone(self):
+        for p, body in ((self.G, {"studio_price": 1}), (self.S, {"leaderboard_label": "x"})):
+            for text in ("{broken", "[1]"):
+                self.write(p, text)
+                self.assertEqual(self.save(body, user=OWNER)[0] in (403, 500), True, (p, text))
+                with open(p) as f:
+                    self.assertEqual(f.read(), text)
+            self.write(p, {"users": [OWNER]})
+
+
 class Access(unittest.TestCase):
     def test_only_listed_tailscale_logins(self):
         self.assertEqual(req("GET", "/api/me", user=None)[0], 403)

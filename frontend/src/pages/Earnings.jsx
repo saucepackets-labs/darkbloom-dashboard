@@ -11,8 +11,9 @@ import { KpiRow } from "../components/Board.jsx";
 import { earningsTiles, earningsSparks } from "../lib/tiles.js";
 import { dayRows, sourceRows } from "../lib/days.js";
 import { MAC } from "../lib/mac.js";
-import { payoffRows, paceNote, span } from "../lib/payoff.js";
-import { payoffWho } from "../lib/macs.js";
+import { payoffRows, paceNote, span, withGoals } from "../lib/payoff.js";
+import { payoffWho, pickMacs } from "../lib/macs.js";
+import { SettingsButton, useSettings } from "../components/SettingsForm.jsx";
 import { groupChanges, chartMarks, inDayRows } from "../lib/events.js";
 import { freshTotals } from "../lib/fresh.js";
 import { useFile, useNarrow } from "../lib/data.js";
@@ -329,15 +330,15 @@ function PerDay({ byDay, today }) {
 }
 
 // When the Studio pays for itself, at three paces, and how far the balance goes to the next Mac.
-function Payoff({ home, e, balance }) {
-  const P = home && home.payoff, G = e.goals || {};
+function Payoff({ home, e, balance, set, edit }) {
+  const P = withGoals(home && home.payoff, set), G = set || e.goals || {};
   if (!P || !(P.price > 0)) return null;
   const b = Number.isFinite(balance) ? balance : e.balance && Number.isFinite(e.balance.balance_usd) ? e.balance.balance_usd : null;
   const r = payoffRows(P, G.second_mac_price, b), note = paceNote(P.pace && P.pace.week_pct);
   const when = (days) => new Date((srvNow() + days * 86400) * 1000).toLocaleDateString([], { month: "short", year: "numeric" });
   const cost = home.power && home.power.cost_day;
   return (
-    <div className="card"><h2><span>Payoff</span><span className="aside">{payoffWho(home, MAC.name)} · {usd(P.price, 0)}</span></h2>
+    <div className="card"><h2><span>Payoff</span><span className="aside">{payoffWho(home, MAC.name)} · {usd(P.price, 0)} {edit}</span></h2>
       <div className="cal-total" style={{ fontSize: 26 }}>{P.pct}%</div>
       <div className="kpi-bar" style={{ height: 8, margin: "10px 0 8px" }}><i style={{ width: `${Math.min(100, Math.max(1, P.pct))}%` }} /></div>
       <div className="small muted" style={{ marginBottom: 12 }}>{usd(P.earned)} earned{r.left > 0 ? ` · ${usd(r.left)} to go` : " · paid off"}</div>
@@ -374,16 +375,19 @@ export default function Earnings({ data: e, home, live }) {
   const bestLine = bestHours.length ? <>Best hours of the day so far, average day over {e.by_hour_days} days: {bestHours.join("; ")}.{e.by_hour_days < 7 ? " Still early: this gets more reliable after a couple of weeks." : ""}</> : null;
 
   const sp = earningsSparks(e, T);
+  const [set, setSet] = useSettings();
+  const payoff = home && withGoals(home.payoff, set), priced = !!payoff && payoff.price > 0;
+  const edit = <SettingsButton settings={set} onSaved={setSet} macs={pickMacs(T, home)}>{priced ? "Edit" : "Set up payoff"}</SettingsButton>;
 
   return (
     <>
       {/* A board like Home (2026-12-09, plans/2026-12-09-pages-as-boards.md) */}
-      <PageHeader title="Earnings" meta={e.updated ? `Updated ${ago(e.updated)}` : null} />
+      <PageHeader title="Earnings" meta={<>{e.updated ? `Updated ${ago(e.updated)}` : null}{priced ? null : <> {edit}</>}</>} />
       <KpiRow tiles={earningsTiles(e, T, balNow, { usd, usdSmart, num, day: dshort, dayName: dayLabel })}
         sparks={{ last24: [sp.last24, "Pay per hour, last 24 full hours", "--muted"], last7: [sp.last7, "Pay per day, last 13 full days", "--muted"], balance: [sp.balance, "Balance per day", "--muted"] }} />
-      <div className="grid g2">
+      <div className={priced ? "grid g2" : "grid"}>
         <PerDay byDay={byDay} today={today} />
-        <Payoff home={home} e={e} balance={balNow} />
+        <Payoff home={home} e={e} balance={balNow} set={set} edit={edit} />
       </div>
       <EarningDays e={e} today={today} api={api} byDay={byDay} />
       <SourceTable T={T} e={e} />

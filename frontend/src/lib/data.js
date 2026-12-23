@@ -160,6 +160,18 @@ export async function postAction(action, extra) {
   return j.job;
 }
 
+// Names and prices anyone who may open the dashboard can change (SettingsForm.jsx).
+export async function fetchSettings() {
+  try { const r = await fetch("/api/settings", { cache: "no-store" }); return isJson(r) ? await r.json() : null; } catch (e) { return null; }
+}
+export async function saveSettings(body) {
+  const r = await fetch("/api/settings", { method: "POST", headers: { "Content-Type": "application/json", "X-Studio-Control": "1" }, body: JSON.stringify(body) });
+  let j = {};
+  try { j = await r.json(); } catch (e) { /* not JSON */ }
+  if (!r.ok) throw new Error(j.error || "That didn't work. Nothing was saved.");
+  return j;
+}
+
 export const cssv = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
 export function useHash() {

@@ -206,6 +206,7 @@ def gate_approved(command, timeout=1200):
             drop_code(code)
 
 
+SLOCK = threading.Lock()            # one settings save at a time
 JOBS, JLOCK = [], threading.Lock()   # last actions: {id, action, by, started, finished, ok, output}
 
 
@@ -1399,6 +1400,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if not self.can_control():
                 return
             return self.json({"user": self.user(), "manager": manager(), "bloomgauge_mode": bloomgauge_mode(), "models": models(), "busy": busy()})
+        if path == "/api/settings":
+            try:
+                return self.json(settings.editable())
+            except (OSError, ValueError, TypeError):
+                return self.deny(500, "The settings can't be read.")
         if path == "/api/live":
             return self.json(dict(live_once(), sent=time.time()))     # sent: the page's clock check
         if path == "/api/stream":
@@ -1470,6 +1476,20 @@ class Handler(http.server.BaseHTTPRequestHandler):
             with _cond:
                 _viewers["n"] -= 1
 
+    def save_settings(self, body):
+        """Names and prices (settings.save_page). They only change what the pages show, so everyone who
+        may open the dashboard may set them, also where it only watches (Jerry, 2026-12-23)."""
+        try:
+            with SLOCK:
+                now = settings.save_page(body)
+        except (OSError, TypeError, json.JSONDecodeError, UnicodeDecodeError) as e:
+            log("server: settings not saved: %s" % str(e)[:120])
+            return self.deny(500, "The settings file can't be read or written, so nothing was changed.")
+        except ValueError as e:
+            return self.deny(400, str(e))
+        log("settings changed by %s: %s" % (self.user() or "a browser on this Mac", ", ".join(sorted(body))))
+        self.json(now)
+
     def do_POST(self):
         # Read the body first, whatever the answer: left unread on a kept-alive connection it
         # would be taken for the next request. Small bodies only.
@@ -1483,9 +1503,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
         raw = self.rfile.read(n) if n > 0 else b""
         if not self.authorized():
             return
-        if not self.can_control():
+        path = urllib.parse.urlsplit(self.path).path
+        if path != "/api/settings" and not self.can_control():
             return
-        if urllib.parse.urlsplit(self.path).path != "/api/action":
+        if path not in ("/api/action", "/api/settings"):
             return self.deny(404, "not found")
         # Only our own page can post: JSON body + a custom header (forces a CORS preflight,
         # which this server never answers) + a matching Origin when the browser sends one.
@@ -1500,6 +1521,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 body = {}
         except (ValueError, UnicodeDecodeError, RecursionError):
             body = {}
+        if path == "/api/settings":
+            return self.save_settings(body)
         by = "%s (dashboard)" % self.user()
         action = str(body.get("action") or "")
         if action in ("restart", "switch"):

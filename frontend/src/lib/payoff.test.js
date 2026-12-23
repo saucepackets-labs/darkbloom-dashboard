@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { spanRange, payoffRows, paceNote } from "./payoff.js";
+import { spanRange, payoffRows, paceNote, parsePrice, withGoals } from "./payoff.js";
 
 test("test_span_range", () => {
   assert.equal(spanRange(387, 793), "13 to 26 months");
@@ -27,4 +27,19 @@ test("test_pace_note", () => {
   assert.match(paceNote(-60), /40% of the week before/);
   assert.equal(paceNote(10), null);
   assert.equal(paceNote(null), null);
+});
+
+test("a next Mac price of 0 is off", () => {
+  assert.equal(payoffRows({ price: 100, earned: 5, pace: { per_day_7d: 1 } }, 0, 50).next, null);
+});
+test("prices as people type them", () => {
+  for (const [t, v] of [["5090", 5090], [" $5,090.50 ", 5090.5], ["0", 0], ["", 0], [".15", 0.15]]) assert.equal(parsePrice(t), v, t);
+  for (const t of ["abc", "-5", "1e5", "5 000 x", "1.2.3", "$"]) assert.equal(parsePrice(t), null, t);
+});
+test("saved prices show before the pages are rebuilt", () => {
+  const P = { price: 4000, pct: 10, earned: 400, pace: { week_pct: 1 } };
+  assert.deepEqual(withGoals(P, { studio_price: 800 }), { price: 800, pct: 50, earned: 400, pace: { week_pct: 1 } });
+  assert.equal(withGoals(P, { studio_price: 0 }).price, null);
+  assert.equal(withGoals(P, null), P);
+  assert.equal(withGoals(null, { studio_price: 5 }), null);
 });

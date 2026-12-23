@@ -126,26 +126,26 @@ the dashboard over Tailscale, close that as well (above).
 
 ## Settings
 
-`settings.json` is yours: updates never touch it. The list of settings is at the top of `backend/settings.py`. After a change,
-run `python3 ~/darkbloom-dash/backend/settings.py check`. A setting with a mistake in it is ignored and named.
+Press **Settings** at the top of the System page to change names, prices, your leaderboard name and the benchmark. Names show
+right away, the rest within about 5 minutes. Everyone who can open the dashboard can change these. They only change what it
+shows, never Darkbloom.
+
+Who may open it, its address, its folders and the add-ons can only be changed on the Mac itself, in `settings.json`. The
+list is at the top of `backend/settings.py`. After a change, run `python3 ~/darkbloom-dash/backend/settings.py check`. A setting
+with a mistake in it is ignored and named. Updates never touch your settings.
 
 ### Payoff (optional)
 
 The dashboard can show how much of your Macs' price they have earned back, and when they will be paid off. It's off
-until you enter a price. Pay is counted for the whole account, so enter what **all** your Macs cost together. Pay from
-before the install isn't counted:
+until you enter a price: press **Set up payoff** at the top of the Earnings page. Pay is counted for the whole account, so
+enter what **all** your Macs cost together. Pay from before the install isn't counted. You can also enter the price of
+your next Mac, to see how close you are to it. Empty a box to turn its part off again.
+
+An agent can set the same prices with a command, where `0` is off:
 
 ```bash
 python3 ~/darkbloom-dash/backend/settings.py goal studio_price 16000
 ```
-
-To also see how close you are to buying another Mac, enter its price:
-
-```bash
-python3 ~/darkbloom-dash/backend/settings.py goal second_mac_price 4000
-```
-
-Set either one to `0` to turn it off again.
 
 ### Add-ons
 

@@ -1,3 +1,5 @@
+import { SettingsButton, useSettings } from "../components/SettingsForm.jsx";
+import { pickMacs } from "../lib/macs.js";
 import { useState } from "react";
 import { Health } from "../components/Health.jsx";
 import { KpiRow } from "../components/Board.jsx";
@@ -82,7 +84,8 @@ function Versions({ vs }) {
   );
 }
 
-export default function System({ data: s, live }) {
+export default function System({ data: s, home, live }) {
+  const [set, setSet] = useSettings();
   const tl = s.timeline || [];
   const hl = s.homelab || {}, helper = hl.helper, backups = Array.isArray(hl.backups) ? hl.backups : [], ups = MAC.addons.ups;
   // Power: this Mac's own draw (SMC) once there's an hour of it, else the whole UPS (2026-11-30).
@@ -91,7 +94,7 @@ export default function System({ data: s, live }) {
   return (
     <>
       {/* A board like Home (2026-12-09, plans/2026-12-09-pages-as-boards.md) */}
-      <PageHeader title="System" meta={s.updated ? `Updated ${ago(s.updated)}` : null} />
+      <PageHeader title="System" meta={<>{s.updated ? `Updated ${ago(s.updated)}` : null} <SettingsButton settings={set} onSaved={setSet} macs={pickMacs(live && live.pay && live.pay.totals, home)} all>Settings</SettingsButton></>} />
       <MachineLive s={s} live={live} />
       <KpiRow tiles={systemTiles(s, live, { usd }).filter((t) => MAC.sandbox || t.key !== "sandbox").filter((t) => t.key !== "heat" || !(live && live.machine && live.machine.chip_temp_c != null))} />
       <Health L={live} s={s} />
@@ -109,9 +112,9 @@ export default function System({ data: s, live }) {
             {studioPw && s.power.ups_watts_avg24 ? <div className="row"><span className="k">Whole UPS, for comparison</span><span className="v">{s.power.ups_watts_avg24} W <span className="faint small">· everything on its battery outlets</span></span></div> : null}
           </div>
           <p className="card-foot">{studioPw
-            ? `This Mac's own draw from its power sensor (SMC total system power), every 5 minutes.${ups ? " The UPS figure also counts anything else on its battery outlets." : ""} Rate from your goals settings.`
-            : ups ? `From the UPS load reading (% of ${ups.max_watts || "?"} W), so it includes anything else on its battery outlets, until there's an hour of this Mac's own readings. Rate from your goals settings.`
-              : "From this Mac's power sensor, once there's an hour of readings. Rate from your goals settings."}</p></div>
+            ? `This Mac's own draw from its power sensor (SMC total system power), every 5 minutes.${ups ? " The UPS figure also counts anything else on its battery outlets." : ""} The electricity price is under Settings, at the top.`
+            : ups ? `From the UPS load reading (% of ${ups.max_watts || "?"} W), so it includes anything else on its battery outlets, until there's an hour of this Mac's own readings. The electricity price is under Settings, at the top.`
+              : "From this Mac's power sensor, once there's an hour of readings. The electricity price is under Settings, at the top."}</p></div>
       </div>
       <div className="grid g2e">
         <DiskWrites w={s.disk_writes} pc={cacheLine(s.prompt_cache, num)} />

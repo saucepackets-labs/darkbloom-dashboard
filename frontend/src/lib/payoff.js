@@ -22,7 +22,7 @@ export function payoffRows(payoff, next, balance) {
   const left = fin(P.price) && fin(P.earned) ? Math.max(0, P.price - P.earned) : null;
   const rows = [["week", "At this week's pace", p.per_day_7d], ["month", "At the 30-day pace", p.per_day_30d], ["era", "Since Sandbox started", era.per_day]]
     .filter(([, , v]) => fin(v)).map(([key, label, per]) => ({ key, label, per, days: left == null || !(per > 0) ? null : left / per }));
-  const toGo = fin(next) ? Math.max(0, next - (fin(balance) ? balance : 0)) : null;
+  const toGo = fin(next) && next > 0 ? Math.max(0, next - (fin(balance) ? balance : 0)) : null;
   const at = (v) => (toGo != null && fin(v) && v > 0 ? toGo / v : null);
   return { left, rows, next: toGo == null ? null : { price: next, balance: fin(balance) ? balance : null, pct: fin(balance) && next > 0 ? (balance / next) * 100 : null, range: spanRange(at(p.per_day_7d), at(p.per_day_30d)) } };
 }
@@ -34,4 +34,19 @@ export function paceNote(weekPct) {
   if (weekPct >= 50) return `This week paid ${x.toFixed(1)} times the week before, so read the first row as the best case.`;
   if (weekPct <= -33) return `This week paid ${Math.round(x * 100)}% of the week before, so read the first row as the worst case.`;
   return null;
+}
+
+// A price as typed ("$5,090.50"): a number, 0 for an empty box (off), null when it isn't one.
+export function parsePrice(text) {
+  const t = String(text).trim();
+  if (!t) return 0;
+  const m = /^\$?\s*(\d[\d,]*(\.\d*)?|\.\d+)$/.exec(t);
+  return m ? Number(m[1].replace(/,/g, "")) : null;
+}
+
+// home.json's payoff at the price saved now: the pages are only rebuilt every 5 minutes.
+export function withGoals(P, G) {
+  if (!P || !G) return P;
+  const price = G.studio_price > 0 ? G.studio_price : null;
+  return { ...P, price, pct: price && fin(P.earned) ? Math.round((P.earned / price) * 1000) / 10 : null };
 }
