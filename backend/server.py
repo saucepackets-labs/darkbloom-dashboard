@@ -1478,7 +1478,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
     def save_settings(self, body):
         """Names and prices (settings.save_page). They only change what the pages show, so everyone who
-        may open the dashboard may set them, also where it only watches (Jerry, 2026-12-23)."""
+        may open the dashboard may set them, also where it only watches (2026-12-23)."""
         try:
             with SLOCK:
                 now = settings.save_page(body)

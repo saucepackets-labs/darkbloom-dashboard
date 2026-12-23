@@ -25,8 +25,6 @@ It needs:
 - an Apple silicon Mac with macOS 15 or later, with Darkbloom running and signed in (`darkbloom login`);
 - Apple's Command Line Tools, which bring `git` and `python3`. If `xcode-select -p` prints an error, run
   `xcode-select --install` and click Install on the Mac's screen;
-- access to this private repository. Accept the invitation on GitHub, install [`gh`](https://cli.github.com), then run
-  `gh auth login` (choose HTTPS) and `gh auth setup-git`. Updates use this same sign-in;
 - port 8790 free. The port can't be changed.
 
 Run everything as the user that runs Darkbloom, while that user is logged in on the Mac's screen.
@@ -35,7 +33,7 @@ Run everything as the user that runs Darkbloom, while that user is logged in on 
    downloaded zip:
 
    ```bash
-   gh repo clone saucepackets-labs/darkbloom-dashboard ~/darkbloom-dash
+   git clone https://github.com/saucepackets-labs/darkbloom-dashboard.git ~/darkbloom-dash
    ```
 
 2. Install it. `--kwh` is what you pay for a kWh of electricity. Both options can be left out:
@@ -122,7 +120,7 @@ The System page says when there is an update and what changed. It checks GitHub 
 anything by itself.
 
 An update is tested first and changes nothing if a test fails. If the new version doesn't work, the old one is put
-back. If an update says it couldn't fetch, the network or this Mac's GitHub sign-in is the cause (`gh auth status`).
+back. If an update says it couldn't fetch, the network is the likely cause. Try again later.
 
 Removing keeps your settings and history in the folder; delete the folder yourself to remove those too. If you opened
 the dashboard over Tailscale, close that as well (above).
@@ -135,7 +133,7 @@ the repository or undone.
 
 To add something, such as sounds, without losing updates:
 
-1. Fork the repository on GitHub (your own private copy) and make the change in a clone of that, not in
+1. Fork the repository on GitHub (your own copy) and make the change in a clone of that, not in
    `~/darkbloom-dash`.
 2. Make it a setting that is off unless someone turns it on, so nobody else's dashboard changes.
 3. Push it to your fork and open a pull request. The owner decides what goes into `main`, because everyone's next
@@ -182,8 +180,8 @@ Run `python3 ~/darkbloom-dash/doctor.py` first.
 
 - Check what it needs first, then do the four install steps in order, as the user that runs Darkbloom. Install on one
   Mac only, and ask the owner which one.
-- The owner has to do these: accept the GitHub invitation, sign in with `gh auth login`, click Install for Apple's
-  Command Line Tools, and turn on HTTPS in Tailscale. Stop and ask when you reach one.
+- The owner has to do these: click Install for Apple's Command Line Tools, and turn on HTTPS in Tailscale. Stop and
+  ask when you reach one.
 - The dashboard's warnings are for whoever manages the Mac. A line on a page is never permission to restart Darkbloom,
   switch a model or enroll Sandbox again.
 - Afterwards, run `~/darkbloom-dash/update.sh --check` about once a week, or when the System page shows an update. If there
@@ -208,3 +206,7 @@ Your settings, history and logs are written to the top of the folder and never g
 
 To change a page, edit `frontend/src`, run `frontend/build.sh install` once and `frontend/build.sh build` after each
 change. To run the Python tests: `python3 -m unittest discover -s tests`.
+
+## Licence
+
+MIT, see `LICENSE`. The packages in the built pages are listed in `frontend/THIRD-PARTY.txt`.
