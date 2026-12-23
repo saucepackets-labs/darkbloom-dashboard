@@ -81,7 +81,7 @@ class Settings(Base):
             self.assertNotIn(secret, t)
 
     def test_shell_scripts_read_one_value(self):
-        get = lambda k: subprocess.run([sys.executable, os.path.join(HERE, "settings.py"), "get", k], capture_output=True, text=True).stdout.strip()
+        get = lambda k: subprocess.run([sys.executable, os.path.join(testenv.CODE, "settings.py"), "get", k], capture_output=True, text=True).stdout.strip()
         self.assertEqual([get(k) for k in ("addons.control", "service_prefix", "addons.nope", "nope.deeper")], ["true", "dev.example", "", ""])
 
 
@@ -176,9 +176,9 @@ class FirstMinutes(Base):
 class Install(Base):
     def test_installer_fills_in_the_jobs(self):
         d = os.path.realpath(self.use({"service_prefix": "dev.sample", "web_dir": None}))
-        for n in ("settings.py", "install.sh", "uninstall.sh", "launchd", "web/dist"):
+        for n in ("backend/settings.py", "install.sh", "uninstall.sh", "backend/launchd", "frontend/dist"):
             os.makedirs(os.path.dirname(os.path.join(d, n)), exist_ok=True)
-            subprocess.run(["cp", "-R", os.path.join(HERE, n), os.path.join(d, n)], check=True)
+            subprocess.run(["cp", "-R", os.path.join(testenv.ROOT, n), os.path.join(d, n)], check=True)
         calls, fake = os.path.join(d, "calls"), os.path.join(d, "launchctl")
         with open(fake, "w") as f:
             f.write('#!/bin/bash\necho "$*" >> "%s"\n' % calls)
@@ -203,9 +203,9 @@ class Install(Base):
     def test_installer_makes_settings_once(self):
         d = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, d)
-        for n in ("settings.py", "install.sh", "launchd", "web/dist"):
+        for n in ("backend/settings.py", "install.sh", "backend/launchd", "frontend/dist"):
             os.makedirs(os.path.dirname(os.path.join(d, n)), exist_ok=True)
-            subprocess.run(["cp", "-R", os.path.join(HERE, n), os.path.join(d, n)], check=True)
+            subprocess.run(["cp", "-R", os.path.join(testenv.ROOT, n), os.path.join(d, n)], check=True)
         env = {k: v for k, v in os.environ.items() if k not in ("DASH_SETTINGS", "DASH_WEB", "DASH_DIR")}
         env.update(INSTALL_DIR=d, INSTALL_AGENTS=os.path.join(d, "agents"), INSTALL_LAUNCHCTL="/usr/bin/true", INSTALL_SKIP_CHECK="1")
         go = lambda *a: subprocess.run(["bash", os.path.join(d, "install.sh")] + list(a), env=env, capture_output=True, text=True, timeout=60)  # noqa: E731
@@ -224,7 +224,7 @@ class Install(Base):
     def test_installer_only_works_from_its_folder(self):
         d = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, d)
-        p = subprocess.run(["bash", os.path.join(HERE, "install.sh")], env=dict(os.environ, INSTALL_DIR=d, INSTALL_AGENTS=d, INSTALL_LAUNCHCTL="/usr/bin/false"),
+        p = subprocess.run(["bash", os.path.join(testenv.ROOT, "install.sh")], env=dict(os.environ, INSTALL_DIR=d, INSTALL_AGENTS=d, INSTALL_LAUNCHCTL="/usr/bin/false"),
                            capture_output=True, text=True, timeout=60)
         self.assertEqual((p.returncode, os.listdir(d)), (1, []))
         self.assertIn("has to be in", p.stderr)

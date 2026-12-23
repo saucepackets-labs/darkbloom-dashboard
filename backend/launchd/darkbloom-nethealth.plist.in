@@ -4,7 +4,7 @@
 <dict>
   <key>Label</key><string>@PREFIX@.darkbloom-nethealth</string>
   <!-- "It's not you" outage detector: one reading of Darkbloom's public API a minute (2026-11-12) -->
-  <key>ProgramArguments</key><array><string>/bin/bash</string><string>@DIR@/network-health.sh</string></array>
+  <key>ProgramArguments</key><array><string>/bin/bash</string><string>@DIR@/backend/network-health.sh</string></array>
   <key>EnvironmentVariables</key><dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string></dict>
   <key>StartInterval</key><integer>60</integer>
   <key>RunAtLoad</key><true/>

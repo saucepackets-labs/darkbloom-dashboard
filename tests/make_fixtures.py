@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Makes the snapshot tests' inputs: a made-up Mac and account, the same every time (fixed seed).
 
-    python3 tools/make_fixtures.py             write the made-up inputs
-    python3 tools/make_fixtures.py expected    then save what the current code makes of them
+    python3 tests/make_fixtures.py             write the made-up inputs
+    python3 tests/make_fixtures.py expected    then save what the current code makes of them
 
 Nothing here comes from a real account. What stays as it was in fixtures/pages/in is Darkbloom's public
 data: network/*.json (its model list, prices and activity) and news/ (its release notes).
@@ -16,7 +16,7 @@ import sys
 import tempfile
 import time
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 import testenv  # noqa: E402,F401
 P, I, A = (os.path.join(ROOT, "fixtures", d) for d in ("pages", "insights", "agent_sessions"))

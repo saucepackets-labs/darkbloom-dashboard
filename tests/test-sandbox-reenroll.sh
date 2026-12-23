@@ -26,7 +26,7 @@ esac
 F
 chmod +x "$T/darkbloom"
 run() { FAKE="$T" DARKBLOOM="$T/darkbloom" ENROLL_LOG="$T/enroll.log" SETUP_LOG="$T/setup.log" \
-        STEP=0.2 WAIT_CODE=10 WAIT_READY=10 bash "$HERE/sandbox-reenroll.sh" "$@" > "$T/out" 2>&1; echo $?; }
+        STEP=0.2 WAIT_CODE=10 WAIT_READY=10 bash "$HERE/../backend/sandbox-reenroll.sh" "$@" > "$T/out" 2>&1; echo $?; }
 check() { if [ "$2" = "$3" ]; then echo "ok   $1"; else echo "FAIL $1: got '$2' want '$3'"; cat "$T/out"; fail=1; fi; }
 reset() { rm -f "$T/setup-args" "$T/enroll.log" "$T/nocode"; echo "$1" > "$T/state"; }
 

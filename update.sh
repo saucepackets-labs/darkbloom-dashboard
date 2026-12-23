@@ -11,7 +11,7 @@
 set -uo pipefail
 DIR="${UPDATE_DIR:-$HOME/darkbloom-dash}"
 PY="${UPDATE_PY:-/usr/bin/python3}"
-setting() { "$PY" "$DIR/settings.py" get "$1"; }     # this Mac's settings.json, or the default
+setting() { "$PY" "$DIR/backend/settings.py" get "$1"; }     # this Mac's settings.json, or the default
 APP="${UPDATE_APP:-$(setting web_dir)/app}"
 SERVICE="${UPDATE_SERVICE:-$(setting service_prefix).darkbloom-server}"
 URL="${UPDATE_URL:-http://127.0.0.1:8790/}"
@@ -29,16 +29,16 @@ cleanup() {
 short() { git -C "$DIR" log -1 --format='%h %s' "$1"; }
 
 # Built pages must come from the page source in the same version.
-pages_current() { [ "$(cat "$1/web/dist/.source" 2>/dev/null)" = "$(bash "$1/web/build.sh" hash)" ]; }
+pages_current() { [ "$(cat "$1/frontend/dist/.source" 2>/dev/null)" = "$(bash "$1/frontend/build.sh" hash)" ]; }
 
 run_tests() {   # <copy>: every test, away from the live files
   mkdir -p "$TMP/home"
-  (cd "$1" && env -u DASH_DIR HOME="$TMP/home" "$PY" -m unittest discover -p 'test_*.py') >"$TMP/tests.log" 2>&1 && return 0
+  (cd "$1" && env -u DASH_DIR HOME="$TMP/home" "$PY" -m unittest discover -s tests -p 'test_*.py') >"$TMP/tests.log" 2>&1 && return 0
   tail -30 "$TMP/tests.log" >&2; return 1
 }
 
 activate() {   # put the checked-out version's pages live and restart the dashboard's server
-  mkdir -p "$APP" && rsync -a --checksum --delete --exclude .source "$DIR/web/dist/" "$APP/" || return 1
+  mkdir -p "$APP" && rsync -a --checksum --delete --exclude .source "$DIR/frontend/dist/" "$APP/" || return 1
   "$LAUNCHCTL" kickstart -k "$GUI/$SERVICE" || return 1
 }
 
@@ -51,8 +51,8 @@ healthy() {
     sleep 1
   done
   case "${code:-}" in 200|403) ;; *) say "The dashboard's server isn't answering (HTTP ${code:-none})."; return 1 ;; esac
-  "$PY" "$DIR/server.py" status >/dev/null || { say "The live status check failed."; return 1; }
-  /bin/bash "$DIR/collect.sh" || { say "The collector failed."; return 1; }
+  "$PY" "$DIR/backend/server.py" status >/dev/null || { say "The live status check failed."; return 1; }
+  /bin/bash "$DIR/backend/collect.sh" || { say "The collector failed."; return 1; }
 }
 
 take_lock() {   # one update at a time; a lock whose update was killed is taken over
@@ -126,7 +126,7 @@ main() {
   [ "${1:-}" = --check ] && return
   TMP=$(mktemp -d) || die "no temp folder"
   git -C "$DIR" worktree add -q --detach "$TMP/new" "$new" || die "couldn't make a copy to test"
-  pages_current "$TMP/new" || die "the built pages don't match their source: run web/build.sh, commit and push; nothing changed"
+  pages_current "$TMP/new" || die "the built pages don't match their source: run frontend/build.sh, commit and push; nothing changed"
   say "Testing it..."
   run_tests "$TMP/new" || die "tests failed; nothing changed"
   switch_to "$new"

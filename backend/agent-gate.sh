@@ -20,7 +20,7 @@
 #   see the chat). The gate limits it: models from MODELS only; one model, or Gemma plus
 #   one (Gemma loads first); at most SWITCH_MAX switches in any 24 hours and at least
 #   SWITCH_GAP_MIN minutes apart. Going back to Gemma alone, or reloading the models already
-#   chosen, is always allowed and doesn't count. An owner code (made on the Studio with `~/darkbloom-dash/agent-gate.sh approve`,
+#   chosen, is always allowed and doesn't count. An owner code (made on the Studio with `~/darkbloom-dash/backend/agent-gate.sh approve`,
 #   works once) lifts both limits.
 #   If the new model doesn't load, the gate goes back to the models chosen before (and reports failure).
 #
@@ -28,6 +28,8 @@
 
 B="${DARKBLOOM:-$HOME/.darkbloom/bin/darkbloom}"
 DIR="$HOME/darkbloom-dash"
+CODE="$(cd "$(dirname "$0")" && pwd)"
+LOAD="${LOAD_MODELS:-$CODE/load-models.sh}"      # tests put a stand-in here
 LOG="$DIR/agent-gate.log"
 CODES="$DIR/agent-approvals"   # one pending code per line, made by the owner
 # The models downloaded on the Studio (collect.py saves models.json every run; 2026-12-09);
@@ -74,7 +76,7 @@ use_code() {  # use_code <code>: true if it's a pending approval code; consumes 
 }
 
 # A Mac that's only watched (settings.py, addons.control) never restarts or switches from here.
-if [[ "$cmd" == restart || "$cmd" == switch ]] && [ "$(/usr/bin/python3 "$(dirname "$0")/settings.py" get addons.control 2>/dev/null)" != true ]; then
+if [[ "$cmd" == restart || "$cmd" == switch ]] && [ "$(/usr/bin/python3 "$CODE/settings.py" get addons.control 2>/dev/null)" != true ]; then
   refuse "control is off on this Mac: it's only watched"
 fi
 # While BloomGauge manages Darkbloom, only it restarts or switches models.
@@ -122,7 +124,7 @@ case "$cmd" in
   audit)        jq . "$DIR/audit.json" ;;
   checks)       # the same verdict as the dashboard's pill (server.py reruns the advisor on fresh status)
                 log "checks"
-                python3 "$DIR/server.py" status 2>/dev/null \
+                python3 "$CODE/server.py" status 2>/dev/null \
                   | jq '{at: (.at | strflocaltime("%H:%M:%S")), pill, problems, now,
                          checks: [.why.checks[] | {id, level, label, detail, fix}]}' ;;
   changes)      # changes [n]: the newest n change-log events (default 20), oldest first
@@ -164,7 +166,7 @@ case "$cmd" in
                 fi
                 jq . "$DIR/goals.json" ;;
   patterns)     d="${a[1]:-7}"; [[ "$d" =~ ^[0-9]{1,2}$ ]] || refuse "days must be a number"
-                log "patterns $d"; "$DIR/demand-patterns.sh" "$d" ;;
+                log "patterns $d"; "$CODE/demand-patterns.sh" "$d" ;;
   watchdog)     tail -n 20 "$DIR/watchdog.log" "$DIR/repair.log" "$DIR/switcher.out" 2>/dev/null ;;
   restart)
     sandbox_busy && refuse "a Sandbox job is running; Darkbloom paused models on purpose"
@@ -181,7 +183,7 @@ case "$cmd" in
     log "restart (${a[1]:-within the 6-hour limit})"
     "$B" restart --timeout 600 </dev/null 2>&1; rc=$?
     # Reload the chosen models in case the restart loaded them oddly.
-    nohup "$DIR/load-models.sh" "after agent restart" "${held[@]}" >/dev/null 2>&1 &
+    nohup "$LOAD" "after agent restart" "${held[@]}" >/dev/null 2>&1 &
     # Say so when it failed: this used to end with the reload's 0 (audit, 2026-12-23).
     if [ "$rc" -ne 0 ]; then log "restart FAILED (exit $rc)"; echo "Darkbloom's restart failed (exit $rc)"; exit 1; fi ;;
   switch)
@@ -220,14 +222,14 @@ case "$cmd" in
       other=$(printf '%s\n' "${models[@]}" | grep -vx "$gemma" | head -1); order=("$gemma" "$other")
     else order=("${models[0]}"); fi
     # One try per step, so the switch and a fallback fit the dashboard's wait (server.py).
-    LOAD_TRIES=1 "$DIR/load-models.sh" "agent switch ($why)" "${order[@]}"; rc=$?
+    LOAD_TRIES=1 "$LOAD" "agent switch ($why)" "${order[@]}"; rc=$?
     case $rc in
       0)  tail -n 3 "$DIR/switcher.out" 2>/dev/null || true ;;
       75) echo "another model load is still running; try again when it finishes"; exit 1 ;;
       3)  echo "a Sandbox job started; nothing was switched"; exit 1 ;;
       *)  log "switch ${models[*]} didn't load; going back to ${prev[*]:-nothing (unknown)}"
           echo "${models[*]} didn't load; going back to ${prev[*]:-the models chosen before (unknown, left as is)}"
-          if [ "${#prev[@]}" -gt 0 ]; then LOAD_TRIES=1 "$DIR/load-models.sh" "agent switch fallback" "${prev[@]}"; tail -n 2 "$DIR/switcher.out" 2>/dev/null; fi
+          if [ "${#prev[@]}" -gt 0 ]; then LOAD_TRIES=1 "$LOAD" "agent switch fallback" "${prev[@]}"; tail -n 2 "$DIR/switcher.out" 2>/dev/null; fi
           exit 1 ;;
     esac ;;
   *)            refuse "unknown command" ;;

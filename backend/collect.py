@@ -50,7 +50,8 @@ NO_ACTIONS = os.environ.get("COLLECT_NO_ACTIONS") == "1"
 SKIP_HELPERS = os.environ.get("COLLECT_SKIP_HELPERS") == "1"
 API = "https://api.darkbloom.dev"
 GEMMA_ID = "gemma-4-26b-qat-4bit"
-P = lambda *n: os.path.join(DIR, *n)
+P = lambda *n: os.path.join(DIR, *n)                                             # live data
+CODE = lambda n: os.path.join(os.path.dirname(os.path.abspath(__file__)), n)    # our own scripts
 ERR = P("collect.err")
 
 
@@ -387,9 +388,9 @@ def run():
         f.write(json.dumps(sbjson, separators=(",", ":"), ensure_ascii=False) + "\n")
     # Agent sessions: pay, length, and whether they hold the macOS slot (2026-11-09).
     if settings.has_sandbox():
-        helper(_helper_cmd("agent_sessions.py", "agent-sessions.sh"))
+        helper(["python3", CODE("agent_sessions.py")])
     # Change log: macOS/Darkbloom/add-on versions, re-enrollment, restarts, Sandbox errors (2026-11-11).
-    helper(_helper_cmd("changes.py", "changes.sh"))
+    helper(["python3", CODE("changes.py")])
     sandbox_jobs = sandbox_jobs_from(sbjson, lines)
     if os.environ.get("SANDBOX_JOBS_TEST"):
         sandbox_jobs = int(os.environ["SANDBOX_JOBS_TEST"])
@@ -540,7 +541,7 @@ def run():
         else:
             append_line(REPAIRLOG, {"t": now, "reason": repair_why})
             keep_last(REPAIRLOG, 200)
-            spawn([P("load-models.sh"), "repair: " + repair_why] + held, "repair")
+            spawn([CODE("load-models.sh"), "repair: " + repair_why] + held, "repair")
 
     # 2b2. Model switcher (replaces Darkbloom's Autopilot, which blocks `darkbloom switch`).
     # Gemma always stays loaded; the second slot goes to whichever candidate pays best across
@@ -581,7 +582,7 @@ def run():
                 print("switcher (dry run): would switch %s -> %s" % (sw["current"], sw["best"]))
             else:
                 # Unload the old model first, then load the new one, in the background.
-                spawn([P("load-models.sh"), "switcher: " + sw["why"], GEMMA_ID, sw["best"]], "switch")
+                spawn([CODE("load-models.sh"), "switcher: " + sw["why"], GEMMA_ID, sw["best"]], "switch")
     if os.environ.get("SWITCH_DRY_RUN") == "1":
         print("switcher: %s: %s" % (sw["action"], sw["why"]))
 
@@ -760,11 +761,11 @@ def run():
     goals, _ = load_state(GOALS, dict(settings.GOAL_DEFAULTS), dict)
 
     # 2g. Insights: expected pay per model, pulse, day replay, scores.
-    helper(_helper_cmd("insights.py", "insights.sh"))
+    helper(["python3", CODE("insights.py")])
     if not text(P("insights.json")).strip():
         _write_text(P("insights.json"), "null\n")
     # 2h. Advisor: Right now, Why not earning?, shadow manager, Macs like mine.
-    helper(["python3", P("advisor.py")])
+    helper(["python3", CODE("advisor.py")])
     if not text(P("advisor.json")).strip():
         _write_text(P("advisor.json"), "null\n")
 
@@ -854,7 +855,7 @@ def run():
         if os.stat(WEB).st_mode & 0o077:
             os.chmod(WEB, 0o700)
         # The dashboard's page files (pages.py fetches what it needs, then builds them).
-        helper(["python3", P("pages.py")])
+        helper(["python3", CODE("pages.py")])
 
     # Restart last, so the page already shows it. Drains in-flight jobs first. Then reload the
     # models in the safe order, since the restart may load them in any order.
@@ -865,7 +866,7 @@ def run():
             with open(P("watchdog.out"), "a") as out:
                 subprocess.run([B, "restart", "--timeout", "300"], stdin=subprocess.DEVNULL, stdout=out, stderr=out)
             if held:
-                spawn([P("load-models.sh"), "after watchdog restart"] + held, "after restart")
+                spawn([CODE("load-models.sh"), "after watchdog restart"] + held, "after restart")
     return 0
 
 
@@ -1029,11 +1030,6 @@ def sandbox_now(lines, mloaded=None):
         sbjson.update(held=sbheld, agent_session=sbagent, ended_at=sbended, model_loaded_at=mloaded,
                       active=(jr > 0 or raw.get("state") == "running" or sbheld or sbagent))
     return sbjson
-
-
-def _helper_cmd(py, sh):
-    """The Python port of a helper when it's deployed, else the old script."""
-    return ["python3", P(py)] if os.path.exists(P(py)) else ["/bin/bash", P(sh)]
 
 
 def _write_text(path, s):

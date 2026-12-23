@@ -21,7 +21,7 @@ GEMMA=gemma-4-26b-qat-4bit
 WATCH='["EigenLabs/Qwen3.8-27B-4bit-mtp","gemma-4-26b-qat-4bit"]'
 
 jq -s --argjson since "$(( $(date +%s) - DAYS * 86400 ))" --argjson watch "$WATCH" --arg g "$GEMMA" \
-   --slurpfile jobs <(python3 "$DIR/jobs_db.py" export --days "$DAYS") '
+   --slurpfile jobs <(python3 "$(dirname "$0")/jobs_db.py" export --days "$DAYS") '
   map(select(.t >= $since)) as $h
   | def share($s; $m): (($s.m[$m][0] // 0) / ([($s.m[$m][1] // 0), 1] | max));
     def hr($t): ($t | strflocaltime("%H") | tonumber);

@@ -55,7 +55,8 @@ from dashlib import read_usage_history  # noqa: E402
 import jobs_db  # noqa: E402
 
 WEB = settings.web_dir()
-GATE = os.path.join(DIR, "agent-gate.sh")
+CODE = os.path.dirname(os.path.abspath(__file__))
+GATE = os.path.join(CODE, "agent-gate.sh")
 LOGF = os.path.join(DIR, "control.log")
 PORT = int(os.environ.get("CONTROL_PORT") or 8790)
 B = os.path.join(HOME, ".darkbloom/bin/darkbloom")
@@ -1536,7 +1537,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if action == "refresh":
             def refresh():
                 try:     # a stuck refresh used to lock Restart and Switch until the server restarted
-                    p = subprocess.run([os.path.join(DIR, "collect.sh")], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=REFRESH_TIMEOUT)
+                    p = subprocess.run([os.path.join(CODE, "collect.sh")], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=REFRESH_TIMEOUT)
                 except subprocess.TimeoutExpired:
                     return False, "the refresh took over %d min, so it was stopped" % (REFRESH_TIMEOUT // 60)
                 out = (p.stdout + p.stderr).strip()

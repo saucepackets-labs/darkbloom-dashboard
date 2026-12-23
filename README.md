@@ -64,7 +64,7 @@ A Mac appears after its first paid model job once the dashboard is running. With
 They start out named by chip and memory. This lists them with their chip, model, jobs served and the start of their ID:
 
 ```bash
-python3 ~/darkbloom-dash/macs.py
+python3 ~/darkbloom-dash/backend/macs.py
 ```
 
 To tell two equal Macs apart, run this on each Mac. The first 8 characters are the ID in the list:
@@ -126,14 +126,14 @@ the dashboard over Tailscale, close that as well (above).
 
 ## Settings
 
-`settings.json` is yours: updates never touch it. The list of settings is at the top of `settings.py`. After a change,
-run `python3 ~/darkbloom-dash/settings.py check`. A setting with a mistake in it is ignored and named.
+`settings.json` is yours: updates never touch it. The list of settings is at the top of `backend/settings.py`. After a change,
+run `python3 ~/darkbloom-dash/backend/settings.py check`. A setting with a mistake in it is ignored and named.
 
 Prices are set with a command. `studio_price` turns on the "paid off" line. Pay is counted for the whole account, so
 enter what **all** your Macs cost together. Pay from before the install isn't counted:
 
 ```bash
-python3 ~/darkbloom-dash/settings.py goal studio_price 16000
+python3 ~/darkbloom-dash/backend/settings.py goal studio_price 16000
 ```
 
 Everything under `addons` is off, and this guide doesn't cover it. Leave `control` off if anything else manages your
@@ -160,3 +160,17 @@ Run `python3 ~/darkbloom-dash/doctor.py` first.
   `settings.json`: an update refuses to run over edited files.
 - Ask the owner first about: the electricity price, names for the Macs, opening it over Tailscale and for which
   logins, and anything under `addons`.
+
+## What is where
+
+| Folder | What it holds |
+|---|---|
+| `backend/` | Python and shell: the collector (`collect.py`, every 5 minutes), the server (`server.py`), and what they use |
+| `backend/launchd/` | templates for the three background jobs |
+| `frontend/` | the pages, in React. `dist/` is the built version that the server shows, so a Mac needs no Node or npm |
+| `tests/` | every test, with made-up data in `tests/fixtures/` |
+
+Your settings, history and logs are written to the top of the folder and never go to GitHub.
+
+To change a page, edit `frontend/src`, run `frontend/build.sh install` once and `frontend/build.sh build` after each
+change. To run the Python tests: `python3 -m unittest discover -s tests`.

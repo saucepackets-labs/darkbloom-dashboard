@@ -196,7 +196,7 @@ class JobsDbTest(unittest.TestCase):
         with open(api, "w") as f:
             json.dump({"earnings": [row(6, "gemma-4-26b-qat-4bit", 60, "2026-11-13T01:00:00Z")]}, f)
         env = dict(os.environ, JOBS_DB=self.path)
-        run = lambda *a: subprocess.run([sys.executable, os.path.join(HERE, "jobs_db.py")] + list(a),
+        run = lambda *a: subprocess.run([sys.executable, os.path.join(testenv.CODE, "jobs_db.py")] + list(a),
                                         env=env, capture_output=True, text=True, check=True).stdout
         self.assertEqual(json.loads(run("import", api)), {"added": 1, "updated": 0, "skipped": 0})
         self.assertEqual(json.loads(run("count"))["jobs"], 6)

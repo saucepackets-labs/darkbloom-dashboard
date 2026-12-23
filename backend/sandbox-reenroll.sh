@@ -4,7 +4,7 @@
 # Restarting the agent doesn't help; re-running setup does. This runs setup with the slot counts
 # and work disk Sandbox already has (so nothing changes but the enrollment), shows the code to
 # approve, then waits until Sandbox says ready. Never removes or uninstalls anything.
-#   Run on the Studio:  ~/darkbloom-dash/sandbox-reenroll.sh   (--force: run even if not broken)
+#   Run on the Studio:  ~/darkbloom-dash/backend/sandbox-reenroll.sh   (--force: run even if not broken)
 set -u
 # Only on a Mac where the dashboard may act (settings.py, addons.control), also when run by hand.
 if [ "$(/usr/bin/python3 "$(dirname "$0")/settings.py" get addons.control 2>/dev/null)" != true ]; then

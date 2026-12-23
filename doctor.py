@@ -17,7 +17,7 @@ import time
 import urllib.error
 import urllib.request
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "backend"))
 import settings  # noqa: E402
 
 DIR = settings.dash_dir()
@@ -91,7 +91,7 @@ def after(now):
     except Exception:
         found = []
     out.append(("note", "%d Mac%s found on the account" % (len(found), "" if len(found) == 1 else "s"),
-                "One is found after its first paid model job. List them: python3 %s/macs.py" % DIR))
+                "One is found after its first paid model job. List them: python3 %s/backend/macs.py" % DIR))
     return out
 
 

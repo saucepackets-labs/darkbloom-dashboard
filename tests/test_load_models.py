@@ -35,7 +35,7 @@ class LoadModels(unittest.TestCase):
             with open(os.path.join(d, "darkbloom-dash", "switch.lock"), "w") as f:
                 f.write(str(os.getpid()))
         env = dict(os.environ, HOME=d, DARKBLOOM=stub, STUBLOG=log, **(env_extra or {}))
-        p = subprocess.run(["bash", os.path.join(HERE, "load-models.sh")] + list(args), env=env, timeout=60)
+        p = subprocess.run(["bash", os.path.join(testenv.CODE, "load-models.sh")] + list(args), env=env, timeout=60)
         self.assertEqual(p.returncode, code)
         if not os.path.exists(log):
             return []                       # the stub was never called
@@ -104,9 +104,9 @@ class Gate(unittest.TestCase):
         if models_json is not None:
             with open(os.path.join(dash, "models.json"), "w") as f:
                 f.write(models_json)
-        env = dict(os.environ, HOME=d, DARKBLOOM=os.path.join(d, "darkbloom"), STUBLOG=os.path.join(d, "calls.log"),
+        env = dict(os.environ, HOME=d, LOAD_MODELS=os.path.join(dash, "load-models.sh"), DARKBLOOM=os.path.join(d, "darkbloom"), STUBLOG=os.path.join(d, "calls.log"),
                    LOADLOG=loadlog, HELD=held, FAIL_CALL=str(fail_call), SSH_ORIGINAL_COMMAND=command, SBLINE=sbline)
-        p = subprocess.run(["bash", os.path.join(HERE, "agent-gate.sh")], env=env, capture_output=True, text=True, timeout=60)
+        p = subprocess.run(["bash", os.path.join(testenv.CODE, "agent-gate.sh")], env=env, capture_output=True, text=True, timeout=60)
         for _ in range(50):                         # the restart's reload runs in the background
             if not wait_calls or (os.path.exists(loadlog) and sum(1 for _ in open(loadlog)) >= wait_calls):
                 break

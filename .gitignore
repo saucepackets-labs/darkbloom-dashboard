@@ -4,7 +4,7 @@
 __pycache__/
 *.pyc
 .DS_Store
-web/node_modules/
+frontend/node_modules/
 
 # Never commit: Darkbloom credentials and alert addresses
 auth_token*
@@ -13,7 +13,7 @@ provider.toml
 *.url
 .env*
 
-# Live data (the Studio writes these beside the code)
+# Live data (the dashboard keeps it at the top of this folder)
 /*.db
 /*.db-*
 /*.json
@@ -34,4 +34,5 @@ provider.toml
 
 # Installed here from the separate ups folder
 /ups-watch.sh
+/agent-gate.sh
 /*.plist

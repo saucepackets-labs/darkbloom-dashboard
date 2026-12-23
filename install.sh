@@ -28,22 +28,22 @@ cd "$DIR"
 xcode-select -p >/dev/null 2>&1 || die "Apple's Command Line Tools are missing (they bring python3 and git). Run: xcode-select --install, click Install on the Mac's screen, then run this again. Nothing was installed."
 export DASH_DIR="$DIR"
 [ -n "${INSTALL_SKIP_CHECK:-}" ] || "$PY" doctor.py before || die "fix the lines marked NO above, then run this again. Nothing was installed."
-"$PY" settings.py check >/dev/null || die "settings.json needs fixing: run python3 $DIR/settings.py check. Nothing was installed."
+"$PY" backend/settings.py check >/dev/null || die "settings.json needs fixing: run python3 $DIR/backend/settings.py check. Nothing was installed."
 if [ ! -e settings.json ]; then
   (umask 077; "$PY" -c 'import json, sys; json.dump({"name": sys.argv[1]} if sys.argv[1] else {}, sys.stdout, indent=2); print()' "$NAME" > settings.json)
 elif [ -n "$NAME" ]; then echo "settings.json is already there, so --name was not used. Edit the name in that file."; fi
-[ -z "$KWH" ] || "$PY" settings.py goal kwh_rate "$KWH"
-WEB="$("$PY" settings.py get web_dir)"
-PREFIX="$("$PY" settings.py get service_prefix)"
+[ -z "$KWH" ] || "$PY" backend/settings.py goal kwh_rate "$KWH"
+WEB="$("$PY" backend/settings.py get web_dir)"
+PREFIX="$("$PY" backend/settings.py get service_prefix)"
 [[ "$PREFIX" =~ ^[A-Za-z0-9][A-Za-z0-9.-]*$ ]] || die "service_prefix may only hold letters, digits, dots and dashes"
 
 mkdir -p "$WEB/data" "$WEB/app" "$AGENTS"
 chmod 700 "$WEB"                                # pay data: only server.py serves it
-rsync -a --checksum --delete --exclude .source web/dist/ "$WEB/app/"
+rsync -a --checksum --delete --exclude .source frontend/dist/ "$WEB/app/"
 
 for job in darkbloom-dash darkbloom-nethealth darkbloom-server; do
   plist="$AGENTS/$PREFIX.$job.plist"
-  sed -e "s|@PREFIX@|$PREFIX|g" -e "s|@DIR@|$DIR|g" -e "s|@HOME@|$HOME|g" "launchd/$job.plist.in" > "$plist.new"
+  sed -e "s|@PREFIX@|$PREFIX|g" -e "s|@DIR@|$DIR|g" -e "s|@HOME@|$HOME|g" "backend/launchd/$job.plist.in" > "$plist.new"
   plutil -lint -s "$plist.new"
   mv "$plist.new" "$plist"
   "$LAUNCHCTL" bootout "gui/$(id -u)/$PREFIX.$job" 2>/dev/null || true

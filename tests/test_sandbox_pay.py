@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from unittest import mock
 
+import testenv  # noqa: F401
 import sandbox_pay as sp
 
 NOW = 1798050000

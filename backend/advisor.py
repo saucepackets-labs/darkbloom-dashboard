@@ -88,7 +88,7 @@ def worded(c, manager):
 def reenroll():
     """How to bring Sandbox back when its key stopped working."""
     if settings.addon("control") is True:
-        return "run ~/darkbloom-dash/sandbox-reenroll.sh on the Studio and approve the code it shows. It keeps the slots and images."
+        return "run ~/darkbloom-dash/backend/sandbox-reenroll.sh on the Studio and approve the code it shows. It keeps the slots and images."
     return "run darkbloom sandbox setup again with the same slots and disk, and approve the code it shows."
 
 
@@ -678,7 +678,7 @@ def build(now, st, manager, bg_running, bg_mode, bg_dec, update_op, recent, ins,
 
     if settings.problem():
         checks.append({"id": "settings", "level": "warn", "label": "Settings file problem", "detail": "settings.json: " + settings.problem(),
-                       "fix": "Those settings are off or on their defaults until it's fixed. Test it with: python3 ~/darkbloom-dash/settings.py check"})
+                       "fix": "Those settings are off or on their defaults until it's fixed. Test it with: python3 ~/darkbloom-dash/backend/settings.py check"})
 
     # The data pipeline's own problems (QA 2026-11-12): without these, a broken piece just
     # left part of the dashboard quietly out of date.
