@@ -35,7 +35,7 @@ Run everything as the user that runs Darkbloom, while that user is logged in on 
    downloaded zip:
 
    ```bash
-   gh repo clone SaucePackets/darkbloom-dashboard ~/darkbloom-dash
+   gh repo clone saucepackets-labs/darkbloom-dashboard ~/darkbloom-dash
    ```
 
 2. Install it. `--kwh` is what you pay for a kWh of electricity. Both options can be left out:
@@ -135,9 +135,11 @@ the repository or undone.
 
 To add something, such as sounds, without losing updates:
 
-1. Make the change in a separate clone, on its own branch, not in `~/darkbloom-dash`.
+1. Fork the repository on GitHub (your own private copy) and make the change in a clone of that, not in
+   `~/darkbloom-dash`.
 2. Make it a setting that is off unless someone turns it on, so nobody else's dashboard changes.
-3. Push the branch and open a pull request. Don't push to `main`: everyone's next update installs what is there.
+3. Push it to your fork and open a pull request. The owner decides what goes into `main`, because everyone's next
+   update installs what is there.
 4. Once it's merged, `update.sh` brings it to your Mac like any other update.
 
 ## Settings
