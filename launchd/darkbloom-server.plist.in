@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- The dashboard's server (server.py, Python since 2026-11-12; replaced control-server.rb).
+       127.0.0.1:8790, published to the tailnet by `tailscale serve`. -->
+  <key>Label</key><string>@PREFIX@.darkbloom-server</string>
+  <key>ProgramArguments</key>
+  <array><string>/usr/bin/python3</string><string>@DIR@/server.py</string></array>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>@HOME@/.darkbloom/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string></dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>30</integer>
+  <key>StandardErrorPath</key><string>@DIR@/server.err</string>
+</dict>
+</plist>

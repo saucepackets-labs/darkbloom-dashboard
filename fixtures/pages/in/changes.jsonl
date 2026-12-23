@@ -1,0 +1,11 @@
+{"t":1793661945,"kind":"darkbloom","from":null,"to":"0.10.10","detail":null}
+{"t":1793670945,"kind":"restart","from":null,"to":null,"detail":null}
+{"t":1793748345,"kind":"host","from":null,"to":"9c744501-8977-4700-a88f-16055de2efc9","detail":"Sandbox enrolled"}
+{"t":1794007545,"kind":"darkbloom","from":"0.10.10","to":"0.10.11","detail":null}
+{"t":1794447945,"kind":"macos","from":"27.2","to":"27.2.1","detail":"installed with the restart"}
+{"t":1794448445,"kind":"sandbox_down","from":"ready","to":"error","detail":"Not connected to the plane; it keeps trying"}
+{"t":1794448945,"kind":"sandbox_up","from":"error","to":"ready","detail":"down 8 min"}
+{"t":1794506945,"kind":"addon","from":"1.3.9","to":"1.3.10","detail":null}
+{"t":1794510548,"kind":"darkbloom","from":"0.10.11","to":"0.10.12","detail":null}
+{"t":1794519245,"kind":"network_down","from":null,"to":"503","detail":"Every public Darkbloom address answered 503"}
+{"t":1794519345,"kind":"network_up","from":null,"to":null,"detail":"Darkbloom answering again"}

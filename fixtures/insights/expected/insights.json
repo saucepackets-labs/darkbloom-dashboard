@@ -1,0 +1,5038 @@
+{
+  "at": 1794526870,
+  "estimates": [
+    {
+      "model": "gemma-4-26b-qat-4bit",
+      "usd_per_hour": 0.043562,
+      "low": 0.01323,
+      "high": 0.08181,
+      "source": "this Studio",
+      "confidence": "good",
+      "hours": 147,
+      "band": "low",
+      "network_busy_pct": 8,
+      "loaded": true,
+      "tested": true,
+      "last_run": 1794526327
+    },
+    {
+      "model": "EigenLabs/Qwen3.8-27B-4bit-mtp",
+      "usd_per_hour": 0.036496,
+      "low": 0.018248,
+      "high": 0.054744,
+      "source": "network, scaled to you",
+      "confidence": "fair",
+      "hours": 0,
+      "band": "low",
+      "scale": 2.33,
+      "network_busy_pct": 15,
+      "loaded": false,
+      "tested": false,
+      "last_run": null
+    },
+    {
+      "model": "nvidia-nemotron-3.5-super",
+      "usd_per_hour": 0,
+      "low": 0,
+      "high": 0,
+      "source": "this Studio",
+      "confidence": "good",
+      "hours": 9,
+      "band": "all",
+      "network_busy_pct": 15,
+      "loaded": false,
+      "tested": true,
+      "last_run": 1793973602
+    }
+  ],
+  "scale": 2.3295370569198948,
+  "pulse": {
+    "last_60_min": 0.588979,
+    "usual": 0.06165,
+    "basis": "this hour of day",
+    "ratio": 9.55,
+    "rating": "On fire"
+  },
+  "days": [
+    {
+      "day": "2026-10-29",
+      "usd": 0,
+      "jobs": 0,
+      "unpaid": 0,
+      "hours": [
+        {
+          "hour": 20,
+          "t": 1793318400,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 21,
+          "t": 1793322000,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 22,
+          "t": 1793325600,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 23,
+          "t": 1793329200,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        }
+      ]
+    },
+    {
+      "day": "2026-10-30",
+      "usd": 0,
+      "jobs": 0,
+      "unpaid": 0,
+      "hours": [
+        {
+          "hour": 0,
+          "t": 1793332800,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 1,
+          "t": 1793336400,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 2,
+          "t": 1793340000,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 3,
+          "t": 1793343600,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 4,
+          "t": 1793347200,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 5,
+          "t": 1793350800,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 6,
+          "t": 1793354400,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 7,
+          "t": 1793358000,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 8,
+          "t": 1793361600,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 9,
+          "t": 1793365200,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 10,
+          "t": 1793368800,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 11,
+          "t": 1793372400,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 12,
+          "t": 1793376000,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 13,
+          "t": 1793379600,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 14,
+          "t": 1793383200,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 15,
+          "t": 1793386800,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 16,
+          "t": 1793390400,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 17,
+          "t": 1793394000,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 18,
+          "t": 1793397600,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 19,
+          "t": 1793401200,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 20,
+          "t": 1793404800,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 21,
+          "t": 1793408400,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 22,
+          "t": 1793412000,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 23,
+          "t": 1793415600,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        }
+      ]
+    },
+    {
+      "day": "2026-10-31",
+      "usd": 0,
+      "jobs": 0,
+      "unpaid": 0,
+      "hours": [
+        {
+          "hour": 0,
+          "t": 1793419200,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 1,
+          "t": 1793422800,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 2,
+          "t": 1793426400,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 3,
+          "t": 1793430000,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 4,
+          "t": 1793433600,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 5,
+          "t": 1793437200,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 6,
+          "t": 1793440800,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 7,
+          "t": 1793444400,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 8,
+          "t": 1793448000,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 9,
+          "t": 1793451600,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 10,
+          "t": 1793455200,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 11,
+          "t": 1793458800,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 12,
+          "t": 1793462400,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 13,
+          "t": 1793466000,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 14,
+          "t": 1793469600,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 15,
+          "t": 1793473200,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 16,
+          "t": 1793476800,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 17,
+          "t": 1793480400,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 18,
+          "t": 1793484000,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 19,
+          "t": 1793487600,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 20,
+          "t": 1793491200,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 21,
+          "t": 1793494800,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 22,
+          "t": 1793498400,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 23,
+          "t": 1793502000,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        }
+      ]
+    },
+    {
+      "day": "2026-11-01",
+      "usd": 0,
+      "jobs": 0,
+      "unpaid": 0,
+      "hours": [
+        {
+          "hour": 0,
+          "t": 1793505600,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 1,
+          "t": 1793509200,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 1,
+          "t": 1793512800,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 2,
+          "t": 1793516400,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 3,
+          "t": 1793520000,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 4,
+          "t": 1793523600,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 5,
+          "t": 1793527200,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 6,
+          "t": 1793530800,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 7,
+          "t": 1793534400,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 8,
+          "t": 1793538000,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 9,
+          "t": 1793541600,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 10,
+          "t": 1793545200,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 11,
+          "t": 1793548800,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 12,
+          "t": 1793552400,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 13,
+          "t": 1793556000,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 14,
+          "t": 1793559600,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 15,
+          "t": 1793563200,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 16,
+          "t": 1793566800,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 17,
+          "t": 1793570400,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 18,
+          "t": 1793574000,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 19,
+          "t": 1793577600,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 20,
+          "t": 1793581200,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 21,
+          "t": 1793584800,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 22,
+          "t": 1793588400,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 23,
+          "t": 1793592000,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        }
+      ]
+    },
+    {
+      "day": "2026-11-02",
+      "usd": 1.437118,
+      "jobs": 37,
+      "unpaid": 0,
+      "hours": [
+        {
+          "hour": 0,
+          "t": 1793595600,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 1,
+          "t": 1793599200,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 2,
+          "t": 1793602800,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 3,
+          "t": 1793606400,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 4,
+          "t": 1793610000,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 5,
+          "t": 1793613600,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 6,
+          "t": 1793617200,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 7,
+          "t": 1793620800,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 8,
+          "t": 1793624400,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 9,
+          "t": 1793628000,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 10,
+          "t": 1793631600,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 11,
+          "t": 1793635200,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 12,
+          "t": 1793638800,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 13,
+          "t": 1793642400,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 14,
+          "t": 1793646000,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 15,
+          "t": 1793649600,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 16,
+          "t": 1793653200,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 17,
+          "t": 1793656800,
+          "usd": 0,
+          "jobs": 0,
+          "by": {},
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": null,
+          "warm": []
+        },
+        {
+          "hour": 18,
+          "t": 1793660400,
+          "usd": 0.00468,
+          "jobs": 1,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.00468
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": false,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 19,
+          "t": 1793664000,
+          "usd": 0.59106,
+          "jobs": 13,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.05724,
+            "sandbox:macos-arm64-12cpu-32gb": 0.53382
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 20,
+          "t": 1793667600,
+          "usd": 0.32311,
+          "jobs": 7,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02808,
+            "sandbox:macos-arm64-12cpu-32gb": 0.29503
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 21,
+          "t": 1793671200,
+          "usd": 0.01332,
+          "jobs": 3,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01332
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 22,
+          "t": 1793674800,
+          "usd": 0.286109,
+          "jobs": 4,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.00693,
+            "sandbox:macos-arm64-12cpu-32gb": 0.279179
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 23,
+          "t": 1793678400,
+          "usd": 0.218839,
+          "jobs": 9,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03078,
+            "sandbox:macos-arm64-12cpu-32gb": 0.188059
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        }
+      ]
+    },
+    {
+      "day": "2026-11-03",
+      "usd": 4.58552,
+      "jobs": 206,
+      "unpaid": 7,
+      "hours": [
+        {
+          "hour": 0,
+          "t": 1793682000,
+          "usd": 0.03636,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03195,
+            "nvidia-nemotron-3.5-super": 0.00441
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 1,
+          "t": 1793685600,
+          "usd": 0.02529,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02115,
+            "nvidia-nemotron-3.5-super": 0.00414
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 2,
+          "t": 1793689200,
+          "usd": 0.05895,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.05895
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 3,
+          "t": 1793692800,
+          "usd": 0.373605,
+          "jobs": 7,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02592,
+            "sandbox:macos-arm64-12cpu-32gb": 0.347685
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 4,
+          "t": 1793696400,
+          "usd": 0.03213,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03213
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 5,
+          "t": 1793700000,
+          "usd": 0.658794,
+          "jobs": 8,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04392,
+            "sandbox:macos-arm64-12cpu-32gb": 0.614874
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 6,
+          "t": 1793703600,
+          "usd": 0.0252,
+          "jobs": 7,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.0252
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 7,
+          "t": 1793707200,
+          "usd": 0.0297,
+          "jobs": 7,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.0297
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 8,
+          "t": 1793710800,
+          "usd": 0.02124,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02124
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 9,
+          "t": 1793714400,
+          "usd": 0.01053,
+          "jobs": 3,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01053
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 10,
+          "t": 1793718000,
+          "usd": 0.305443,
+          "jobs": 7,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01557,
+            "sandbox:macos-arm64-12cpu-32gb": 0.289873
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 11,
+          "t": 1793721600,
+          "usd": 0.627428,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01638,
+            "sandbox:macos-arm64-12cpu-32gb": 0.611048
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 12,
+          "t": 1793725200,
+          "usd": 0.07866,
+          "jobs": 13,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.06597,
+            "nvidia-nemotron-3.5-super": 0.01269
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 13,
+          "t": 1793728800,
+          "usd": 0.659005,
+          "jobs": 18,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.06624,
+            "nvidia-nemotron-3.5-super": 0.01152,
+            "sandbox:linux-arm64-8cpu-32gb": 0.032008,
+            "sandbox:macos-arm64-12cpu-32gb": 0.549237
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 14,
+          "t": 1793732400,
+          "usd": 0.07452,
+          "jobs": 20,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.07452
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 15,
+          "t": 1793736000,
+          "usd": 0.351428,
+          "jobs": 13,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.0522,
+            "nvidia-nemotron-3.5-super": 0.01071,
+            "sandbox:macos-arm64-12cpu-32gb": 0.288518
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 16,
+          "t": 1793739600,
+          "usd": 0.312026,
+          "jobs": 17,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.07425,
+            "sandbox:macos-arm64-12cpu-32gb": 0.237776
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 17,
+          "t": 1793743200,
+          "usd": 0.08712,
+          "jobs": 18,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.08154,
+            "nvidia-nemotron-3.5-super": 0.00558
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 18,
+          "t": 1793746800,
+          "usd": 0.00864,
+          "jobs": 3,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.00864
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit",
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 19,
+          "t": 1793750400,
+          "usd": 0.04671,
+          "jobs": 9,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04671
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 20,
+          "t": 1793754000,
+          "usd": 0.463689,
+          "jobs": 9,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03762,
+            "sandbox:macos-arm64-12cpu-32gb": 0.426069
+          },
+          "unpaid": 1,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 21,
+          "t": 1793757600,
+          "usd": 0.02817,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02817
+          },
+          "unpaid": 3,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 22,
+          "t": 1793761200,
+          "usd": 0.253692,
+          "jobs": 7,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02799,
+            "sandbox:linux-arm64-8cpu-32gb": 0.007341,
+            "sandbox:macos-arm64-12cpu-32gb": 0.218361
+          },
+          "unpaid": 2,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 23,
+          "t": 1793764800,
+          "usd": 0.01719,
+          "jobs": 2,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01719
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        }
+      ]
+    },
+    {
+      "day": "2026-11-04",
+      "usd": 6.494871,
+      "jobs": 255,
+      "unpaid": 18,
+      "hours": [
+        {
+          "hour": 0,
+          "t": 1793768400,
+          "usd": 0.44739,
+          "jobs": 10,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04284,
+            "sandbox:macos-arm64-12cpu-32gb": 0.40455
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 1,
+          "t": 1793772000,
+          "usd": 0.03276,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03276
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 2,
+          "t": 1793775600,
+          "usd": 0.593829,
+          "jobs": 4,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.0144,
+            "sandbox:macos-arm64-12cpu-32gb": 0.579429
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 3,
+          "t": 1793779200,
+          "usd": 0.469436,
+          "jobs": 11,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04914,
+            "sandbox:macos-arm64-12cpu-32gb": 0.420296
+          },
+          "unpaid": 1,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 4,
+          "t": 1793782800,
+          "usd": 0.439144,
+          "jobs": 11,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.05229,
+            "nvidia-nemotron-3.5-super": 0.00414,
+            "sandbox:macos-arm64-12cpu-32gb": 0.382714
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 5,
+          "t": 1793786400,
+          "usd": 0.237969,
+          "jobs": 8,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03663,
+            "sandbox:linux-arm64-4cpu-16gb": 0.006098,
+            "sandbox:linux-arm64-8cpu-32gb": 0.018675,
+            "sandbox:macos-arm64-12cpu-32gb": 0.176566
+          },
+          "unpaid": 2,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 6,
+          "t": 1793790000,
+          "usd": 0.60238,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03357,
+            "sandbox:macos-arm64-12cpu-32gb": 0.56881
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 7,
+          "t": 1793793600,
+          "usd": 0.00693,
+          "jobs": 3,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.00693
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 8,
+          "t": 1793797200,
+          "usd": 1.308662,
+          "jobs": 9,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.0387,
+            "sandbox:macos-arm64-12cpu-32gb": 1.269962
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 9,
+          "t": 1793800800,
+          "usd": 0.445708,
+          "jobs": 7,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01746,
+            "sandbox:macos-arm64-12cpu-32gb": 0.428248
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 10,
+          "t": 1793804400,
+          "usd": 0.060006,
+          "jobs": 10,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04608,
+            "sandbox:linux-arm64-8cpu-32gb": 0.013926
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 11,
+          "t": 1793808000,
+          "usd": 0.02448,
+          "jobs": 7,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02448
+          },
+          "unpaid": 2,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 12,
+          "t": 1793811600,
+          "usd": 0.07992,
+          "jobs": 20,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.07992
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 13,
+          "t": 1793815200,
+          "usd": 0.071248,
+          "jobs": 19,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.06579,
+            "sandbox:linux-arm64-8cpu-32gb": 0.005458
+          },
+          "unpaid": 2,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 14,
+          "t": 1793818800,
+          "usd": 0.11727,
+          "jobs": 22,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.11727
+          },
+          "unpaid": 2,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 15,
+          "t": 1793822400,
+          "usd": 0.517078,
+          "jobs": 21,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.09009,
+            "sandbox:macos-arm64-12cpu-32gb": 0.426988
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 16,
+          "t": 1793826000,
+          "usd": 0.04185,
+          "jobs": 11,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03816,
+            "nvidia-nemotron-3.5-super": 0.00369
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 17,
+          "t": 1793829600,
+          "usd": 0.09504,
+          "jobs": 17,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.0693,
+            "nvidia-nemotron-3.5-super": 0.02574
+          },
+          "unpaid": 2,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 18,
+          "t": 1793833200,
+          "usd": 0.04797,
+          "jobs": 10,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04797
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 19,
+          "t": 1793836800,
+          "usd": 0.711326,
+          "jobs": 22,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.11196,
+            "sandbox:macos-arm64-12cpu-32gb": 0.599366
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 20,
+          "t": 1793840400,
+          "usd": 0.03645,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03645
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 21,
+          "t": 1793844000,
+          "usd": 0.01422,
+          "jobs": 3,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01422
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 22,
+          "t": 1793847600,
+          "usd": 0.02007,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02007
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 23,
+          "t": 1793851200,
+          "usd": 0.073735,
+          "jobs": 8,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02529,
+            "sandbox:linux-arm64-8cpu-32gb": 0.048445
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        }
+      ]
+    },
+    {
+      "day": "2026-11-05",
+      "usd": 4.066506,
+      "jobs": 254,
+      "unpaid": 26,
+      "hours": [
+        {
+          "hour": 0,
+          "t": 1793854800,
+          "usd": 0.02277,
+          "jobs": 4,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02277
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 1,
+          "t": 1793858400,
+          "usd": 0.047319,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.00972,
+            "nvidia-nemotron-3.5-super": 0.00369,
+            "sandbox:linux-arm64-8cpu-32gb": 0.033909
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 2,
+          "t": 1793862000,
+          "usd": 0.04698,
+          "jobs": 11,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04698
+          },
+          "unpaid": 3,
+          "unpaid_expected": 2,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 3,
+          "t": 1793865600,
+          "usd": 0.04644,
+          "jobs": 9,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04644
+          },
+          "unpaid": 3,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 4,
+          "t": 1793869200,
+          "usd": 0.0297,
+          "jobs": 8,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.0297
+          },
+          "unpaid": 3,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 5,
+          "t": 1793872800,
+          "usd": 0.030624,
+          "jobs": 4,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01008,
+            "sandbox:linux-arm64-8cpu-32gb": 0.020544
+          },
+          "unpaid": 2,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 6,
+          "t": 1793876400,
+          "usd": 0.02997,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02529,
+            "nvidia-nemotron-3.5-super": 0.00468
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 7,
+          "t": 1793880000,
+          "usd": 0.052308,
+          "jobs": 10,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03951,
+            "nvidia-nemotron-3.5-super": 0.00522,
+            "sandbox:linux-arm64-4cpu-16gb": 0.007578
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 8,
+          "t": 1793883600,
+          "usd": 0.06273,
+          "jobs": 11,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.06273
+          },
+          "unpaid": 2,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 9,
+          "t": 1793887200,
+          "usd": 0.038389,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02493,
+            "sandbox:linux-arm64-4cpu-16gb": 0.013459
+          },
+          "unpaid": 1,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 10,
+          "t": 1793890800,
+          "usd": 0.175569,
+          "jobs": 7,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03843,
+            "sandbox:macos-arm64-8cpu-16gb": 0.137139
+          },
+          "unpaid": 2,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 11,
+          "t": 1793894400,
+          "usd": 0.048717,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01197,
+            "sandbox:linux-arm64-8cpu-32gb": 0.036747
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 12,
+          "t": 1793898000,
+          "usd": 1.114414,
+          "jobs": 16,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.0558,
+            "nvidia-nemotron-3.5-super": 0.00558,
+            "sandbox:macos-arm64-12cpu-32gb": 1.053034
+          },
+          "unpaid": 3,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 13,
+          "t": 1793901600,
+          "usd": 0.125786,
+          "jobs": 27,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.11412,
+            "nvidia-nemotron-3.5-super": 0.00306,
+            "sandbox:linux-arm64-4cpu-16gb": 0.008606
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 14,
+          "t": 1793905200,
+          "usd": 0.07227,
+          "jobs": 15,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.0684,
+            "nvidia-nemotron-3.5-super": 0.00387
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 15,
+          "t": 1793908800,
+          "usd": 0.052706,
+          "jobs": 8,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03537,
+            "nvidia-nemotron-3.5-super": 0.00351,
+            "sandbox:linux-arm64-4cpu-16gb": 0.013826
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 16,
+          "t": 1793912400,
+          "usd": 0.805157,
+          "jobs": 18,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.06309,
+            "sandbox:macos-arm64-12cpu-32gb": 0.419215,
+            "sandbox:macos-arm64-8cpu-16gb": 0.322852
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 17,
+          "t": 1793916000,
+          "usd": 0.03447,
+          "jobs": 11,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03447
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 18,
+          "t": 1793919600,
+          "usd": 0.10863,
+          "jobs": 22,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.10008,
+            "nvidia-nemotron-3.5-super": 0.00855
+          },
+          "unpaid": 3,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 19,
+          "t": 1793923200,
+          "usd": 0.728788,
+          "jobs": 20,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.12087,
+            "sandbox:macos-arm64-12cpu-32gb": 0.607918
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 20,
+          "t": 1793926800,
+          "usd": 0.279579,
+          "jobs": 13,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.05823,
+            "nvidia-nemotron-3.5-super": 0.00198,
+            "sandbox:macos-arm64-12cpu-32gb": 0.219369
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 21,
+          "t": 1793930400,
+          "usd": 0.06129,
+          "jobs": 8,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.05022,
+            "nvidia-nemotron-3.5-super": 0.01107
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 22,
+          "t": 1793934000,
+          "usd": 0.01512,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01512
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 23,
+          "t": 1793937600,
+          "usd": 0.03678,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03114,
+            "sandbox:linux-arm64-4cpu-16gb": 0.00564
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        }
+      ]
+    },
+    {
+      "day": "2026-11-06",
+      "usd": 5.110544,
+      "jobs": 221,
+      "unpaid": 20,
+      "hours": [
+        {
+          "hour": 0,
+          "t": 1793941200,
+          "usd": 0.608473,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.00684,
+            "sandbox:macos-arm64-12cpu-32gb": 0.601633
+          },
+          "unpaid": 4,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 1,
+          "t": 1793944800,
+          "usd": 0.03474,
+          "jobs": 10,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03474
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 2,
+          "t": 1793948400,
+          "usd": 0.00684,
+          "jobs": 2,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.00684
+          },
+          "unpaid": 3,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 3,
+          "t": 1793952000,
+          "usd": 0.02034,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02034
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 4,
+          "t": 1793955600,
+          "usd": 0.074603,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04815,
+            "sandbox:linux-arm64-8cpu-32gb": 0.026453
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 5,
+          "t": 1793959200,
+          "usd": 0.02259,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02259
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 6,
+          "t": 1793962800,
+          "usd": 0.232954,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03789,
+            "sandbox:macos-arm64-12cpu-32gb": 0.195064
+          },
+          "unpaid": 1,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 7,
+          "t": 1793966400,
+          "usd": 0.03501,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03501
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 8,
+          "t": 1793970000,
+          "usd": 0.018505,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01755,
+            "sandbox:linux-arm64-4cpu-16gb": 0.000955
+          },
+          "unpaid": 4,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "nvidia-nemotron-3.5-super"
+          ]
+        },
+        {
+          "hour": 9,
+          "t": 1793973600,
+          "usd": 0.03402,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03402
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 10,
+          "t": 1793977200,
+          "usd": 0.632179,
+          "jobs": 10,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03726,
+            "sandbox:macos-arm64-12cpu-32gb": 0.594919
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 11,
+          "t": 1793980800,
+          "usd": 0.274022,
+          "jobs": 4,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.00864,
+            "sandbox:macos-arm64-12cpu-32gb": 0.265382
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 12,
+          "t": 1793984400,
+          "usd": 0.545867,
+          "jobs": 17,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.08514,
+            "sandbox:macos-arm64-12cpu-32gb": 0.460727
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 13,
+          "t": 1793988000,
+          "usd": 0.04914,
+          "jobs": 12,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04914
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 14,
+          "t": 1793991600,
+          "usd": 0.609941,
+          "jobs": 11,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.0756,
+            "sandbox:macos-arm64-12cpu-32gb": 0.534341
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 15,
+          "t": 1793995200,
+          "usd": 0.469488,
+          "jobs": 20,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.08244,
+            "sandbox:macos-arm64-12cpu-32gb": 0.387048
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 16,
+          "t": 1793998800,
+          "usd": 0.08316,
+          "jobs": 22,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.08316
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 17,
+          "t": 1794002400,
+          "usd": 0.296847,
+          "jobs": 15,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.06975,
+            "sandbox:macos-arm64-12cpu-32gb": 0.227097
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 18,
+          "t": 1794006000,
+          "usd": 0.33003,
+          "jobs": 14,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.06804,
+            "sandbox:macos-arm64-12cpu-32gb": 0.26199
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 19,
+          "t": 1794009600,
+          "usd": 0.078571,
+          "jobs": 13,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.06183,
+            "sandbox:linux-arm64-4cpu-16gb": 0.016741
+          },
+          "unpaid": 1,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 20,
+          "t": 1794013200,
+          "usd": 0.01557,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01557
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 21,
+          "t": 1794016800,
+          "usd": 0.03582,
+          "jobs": 8,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03582
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 22,
+          "t": 1794020400,
+          "usd": 0.01719,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01719
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 23,
+          "t": 1794024000,
+          "usd": 0.584644,
+          "jobs": 10,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.06624,
+            "sandbox:macos-arm64-12cpu-32gb": 0.518404
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        }
+      ]
+    },
+    {
+      "day": "2026-11-07",
+      "usd": 6.385076,
+      "jobs": 219,
+      "unpaid": 14,
+      "hours": [
+        {
+          "hour": 0,
+          "t": 1794027600,
+          "usd": 0.32755,
+          "jobs": 10,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02016,
+            "sandbox:linux-arm64-8cpu-32gb": 0.035188,
+            "sandbox:macos-arm64-12cpu-32gb": 0.272202
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 1,
+          "t": 1794031200,
+          "usd": 0.02961,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02961
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 2,
+          "t": 1794034800,
+          "usd": 0.027492,
+          "jobs": 4,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01008,
+            "sandbox:linux-arm64-4cpu-16gb": 0.017412
+          },
+          "unpaid": 1,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 3,
+          "t": 1794038400,
+          "usd": 0.00396,
+          "jobs": 1,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.00396
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 4,
+          "t": 1794042000,
+          "usd": 0.382081,
+          "jobs": 4,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01611,
+            "sandbox:macos-arm64-12cpu-32gb": 0.365971
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 5,
+          "t": 1794045600,
+          "usd": 0.04644,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04644
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 6,
+          "t": 1794049200,
+          "usd": 0.625389,
+          "jobs": 2,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.00954,
+            "sandbox:macos-arm64-12cpu-32gb": 0.615849
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 7,
+          "t": 1794052800,
+          "usd": 0.01845,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01845
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 8,
+          "t": 1794056400,
+          "usd": 0.567228,
+          "jobs": 11,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03456,
+            "nvidia-nemotron-3.5-super": 0.00072,
+            "sandbox:macos-arm64-12cpu-32gb": 0.531948
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 9,
+          "t": 1794060000,
+          "usd": 0.027882,
+          "jobs": 8,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01773,
+            "sandbox:linux-arm64-8cpu-32gb": 0.010152
+          },
+          "unpaid": 1,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 10,
+          "t": 1794063600,
+          "usd": 0.05436,
+          "jobs": 8,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.05436
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 11,
+          "t": 1794067200,
+          "usd": 0.27588,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04275,
+            "sandbox:macos-arm64-8cpu-16gb": 0.23313
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 12,
+          "t": 1794070800,
+          "usd": 0.589036,
+          "jobs": 20,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.07407,
+            "nvidia-nemotron-3.5-super": 0.00702,
+            "sandbox:macos-arm64-12cpu-32gb": 0.507946
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 13,
+          "t": 1794074400,
+          "usd": 0.858032,
+          "jobs": 13,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.05247,
+            "sandbox:macos-arm64-12cpu-32gb": 0.805562
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 14,
+          "t": 1794078000,
+          "usd": 0.931512,
+          "jobs": 14,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.06246,
+            "sandbox:macos-arm64-12cpu-32gb": 0.869052
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 15,
+          "t": 1794081600,
+          "usd": 0.053289,
+          "jobs": 11,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04311,
+            "nvidia-nemotron-3.5-super": 0.00378,
+            "sandbox:linux-arm64-8cpu-32gb": 0.006399
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 16,
+          "t": 1794085200,
+          "usd": 0.115049,
+          "jobs": 18,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.0999,
+            "sandbox:linux-arm64-4cpu-16gb": 0.015149
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 17,
+          "t": 1794088800,
+          "usd": 0.09459,
+          "jobs": 17,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.09252,
+            "nvidia-nemotron-3.5-super": 0.00207
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 18,
+          "t": 1794092400,
+          "usd": 0.05697,
+          "jobs": 15,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.05175,
+            "nvidia-nemotron-3.5-super": 0.00522
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 19,
+          "t": 1794096000,
+          "usd": 0.674909,
+          "jobs": 12,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.06633,
+            "sandbox:macos-arm64-12cpu-32gb": 0.608579
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": []
+        },
+        {
+          "hour": 20,
+          "t": 1794099600,
+          "usd": 0.533477,
+          "jobs": 8,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04068,
+            "sandbox:macos-arm64-12cpu-32gb": 0.492797
+          },
+          "unpaid": 2,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": []
+        },
+        {
+          "hour": 21,
+          "t": 1794103200,
+          "usd": 0.02511,
+          "jobs": 7,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02511
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": []
+        },
+        {
+          "hour": 22,
+          "t": 1794106800,
+          "usd": 0.02799,
+          "jobs": 7,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02799
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": []
+        },
+        {
+          "hour": 23,
+          "t": 1794110400,
+          "usd": 0.03879,
+          "jobs": 7,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03879
+          },
+          "unpaid": 2,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": []
+        }
+      ]
+    },
+    {
+      "day": "2026-11-08",
+      "usd": 4.51242,
+      "jobs": 211,
+      "unpaid": 9,
+      "hours": [
+        {
+          "hour": 0,
+          "t": 1794114000,
+          "usd": 0.01791,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01791
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": []
+        },
+        {
+          "hour": 1,
+          "t": 1794117600,
+          "usd": 1.141523,
+          "jobs": 9,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02664,
+            "sandbox:linux-arm64-8cpu-32gb": 0.037849,
+            "sandbox:macos-arm64-12cpu-32gb": 1.077034
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": []
+        },
+        {
+          "hour": 2,
+          "t": 1794121200,
+          "usd": 0.03159,
+          "jobs": 4,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02241,
+            "nvidia-nemotron-3.5-super": 0.00918
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": []
+        },
+        {
+          "hour": 3,
+          "t": 1794124800,
+          "usd": 0.04356,
+          "jobs": 7,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04356
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": []
+        },
+        {
+          "hour": 4,
+          "t": 1794128400,
+          "usd": 0.01701,
+          "jobs": 3,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01701
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 5,
+          "t": 1794132000,
+          "usd": 0.03969,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03969
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 6,
+          "t": 1794135600,
+          "usd": 0.324483,
+          "jobs": 8,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03573,
+            "sandbox:macos-arm64-12cpu-32gb": 0.288753
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 7,
+          "t": 1794139200,
+          "usd": 0.01755,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01476,
+            "nvidia-nemotron-3.5-super": 0.00279
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 8,
+          "t": 1794142800,
+          "usd": 0.03807,
+          "jobs": 9,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03807
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 9,
+          "t": 1794146400,
+          "usd": 0.016913,
+          "jobs": 3,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.00459,
+            "sandbox:linux-arm64-8cpu-32gb": 0.012323
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 10,
+          "t": 1794150000,
+          "usd": 0.00216,
+          "jobs": 1,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.00216
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 11,
+          "t": 1794153600,
+          "usd": 0.482322,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03753,
+            "sandbox:macos-arm64-12cpu-32gb": 0.444792
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 12,
+          "t": 1794157200,
+          "usd": 0.52211,
+          "jobs": 9,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.05877,
+            "nvidia-nemotron-3.5-super": 0.0081,
+            "sandbox:macos-arm64-12cpu-32gb": 0.45524
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 13,
+          "t": 1794160800,
+          "usd": 0.404504,
+          "jobs": 13,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.0522,
+            "sandbox:macos-arm64-8cpu-16gb": 0.352304
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 14,
+          "t": 1794164400,
+          "usd": 0.06048,
+          "jobs": 12,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.06048
+          },
+          "unpaid": 2,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 15,
+          "t": 1794168000,
+          "usd": 0.629166,
+          "jobs": 12,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.1134,
+            "sandbox:macos-arm64-12cpu-32gb": 0.515766
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 16,
+          "t": 1794171600,
+          "usd": 0.08181,
+          "jobs": 17,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.08181
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 17,
+          "t": 1794175200,
+          "usd": 0.11007,
+          "jobs": 18,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.10575,
+            "nvidia-nemotron-3.5-super": 0.00432
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 18,
+          "t": 1794178800,
+          "usd": 0.06165,
+          "jobs": 15,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.06165
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 19,
+          "t": 1794182400,
+          "usd": 0.07047,
+          "jobs": 20,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.06885,
+            "nvidia-nemotron-3.5-super": 0.00162
+          },
+          "unpaid": 2,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 20,
+          "t": 1794186000,
+          "usd": 0.081798,
+          "jobs": 9,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02907,
+            "sandbox:linux-arm64-8cpu-32gb": 0.052728
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 21,
+          "t": 1794189600,
+          "usd": 0.214346,
+          "jobs": 8,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02313,
+            "sandbox:macos-arm64-12cpu-32gb": 0.191216
+          },
+          "unpaid": 1,
+          "unpaid_expected": 1,
+          "online": false,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 22,
+          "t": 1794193200,
+          "usd": 0.052,
+          "jobs": 9,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03852,
+            "sandbox:linux-arm64-4cpu-16gb": 0.01348
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 23,
+          "t": 1794196800,
+          "usd": 0.051235,
+          "jobs": 4,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02016,
+            "sandbox:linux-arm64-8cpu-32gb": 0.031075
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        }
+      ]
+    },
+    {
+      "day": "2026-11-09",
+      "usd": 3.955724,
+      "jobs": 209,
+      "unpaid": 17,
+      "hours": [
+        {
+          "hour": 0,
+          "t": 1794200400,
+          "usd": 0.03267,
+          "jobs": 7,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03069,
+            "nvidia-nemotron-3.5-super": 0.00198
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 1,
+          "t": 1794204000,
+          "usd": 0.443756,
+          "jobs": 10,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03033,
+            "sandbox:macos-arm64-12cpu-32gb": 0.413426
+          },
+          "unpaid": 2,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 2,
+          "t": 1794207600,
+          "usd": 0.571894,
+          "jobs": 12,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.0513,
+            "sandbox:macos-arm64-12cpu-32gb": 0.520594
+          },
+          "unpaid": 1,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 3,
+          "t": 1794211200,
+          "usd": 0.02223,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02223
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 4,
+          "t": 1794214800,
+          "usd": 0.01197,
+          "jobs": 4,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01197
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 5,
+          "t": 1794218400,
+          "usd": 0.01179,
+          "jobs": 3,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01179
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 6,
+          "t": 1794222000,
+          "usd": 0.0378,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.0378
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 7,
+          "t": 1794225600,
+          "usd": 0.20646,
+          "jobs": 7,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03654,
+            "sandbox:macos-arm64-8cpu-16gb": 0.16992
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 8,
+          "t": 1794229200,
+          "usd": 0.03114,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03114
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 9,
+          "t": 1794232800,
+          "usd": 0.02079,
+          "jobs": 3,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02079
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 10,
+          "t": 1794236400,
+          "usd": 0.327865,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03672,
+            "sandbox:macos-arm64-12cpu-32gb": 0.291145
+          },
+          "unpaid": 1,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 11,
+          "t": 1794240000,
+          "usd": 0.626889,
+          "jobs": 7,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01323,
+            "sandbox:linux-arm64-4cpu-16gb": 0.005715,
+            "sandbox:macos-arm64-12cpu-32gb": 0.607944
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 12,
+          "t": 1794243600,
+          "usd": 0.05931,
+          "jobs": 12,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.05931
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 13,
+          "t": 1794247200,
+          "usd": 0.02592,
+          "jobs": 8,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02592
+          },
+          "unpaid": 1,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 14,
+          "t": 1794250800,
+          "usd": 0.02781,
+          "jobs": 8,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02781
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 15,
+          "t": 1794254400,
+          "usd": 0.578023,
+          "jobs": 7,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01638,
+            "nvidia-nemotron-3.5-super": 0.02367,
+            "sandbox:macos-arm64-12cpu-32gb": 0.537973
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 16,
+          "t": 1794258000,
+          "usd": 0.07308,
+          "jobs": 15,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.07308
+          },
+          "unpaid": 3,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 17,
+          "t": 1794261600,
+          "usd": 0.121768,
+          "jobs": 22,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.10458,
+            "sandbox:linux-arm64-4cpu-16gb": 0.017188
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 18,
+          "t": 1794265200,
+          "usd": 0.05589,
+          "jobs": 13,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.05589
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 19,
+          "t": 1794268800,
+          "usd": 0.074405,
+          "jobs": 17,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.05976,
+            "sandbox:linux-arm64-4cpu-16gb": 0.014645
+          },
+          "unpaid": 1,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 20,
+          "t": 1794272400,
+          "usd": 0.02277,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02277
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 21,
+          "t": 1794276000,
+          "usd": 0.042887,
+          "jobs": 10,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02781,
+            "nvidia-nemotron-3.5-super": 0.00657,
+            "sandbox:linux-arm64-4cpu-16gb": 0.008507
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 22,
+          "t": 1794279600,
+          "usd": 0.018,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.018
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 23,
+          "t": 1794283200,
+          "usd": 0.510607,
+          "jobs": 10,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03789,
+            "sandbox:macos-arm64-12cpu-32gb": 0.472717
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        }
+      ]
+    },
+    {
+      "day": "2026-11-10",
+      "usd": 5.968451,
+      "jobs": 236,
+      "unpaid": 16,
+      "hours": [
+        {
+          "hour": 0,
+          "t": 1794286800,
+          "usd": 0.06273,
+          "jobs": 11,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.06048,
+            "nvidia-nemotron-3.5-super": 0.00225
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 1,
+          "t": 1794290400,
+          "usd": 1.257482,
+          "jobs": 13,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.0378,
+            "sandbox:linux-arm64-8cpu-32gb": 0.004555,
+            "sandbox:macos-arm64-12cpu-32gb": 1.215127
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 2,
+          "t": 1794294000,
+          "usd": 0.599655,
+          "jobs": 8,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03366,
+            "sandbox:macos-arm64-12cpu-32gb": 0.565995
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 3,
+          "t": 1794297600,
+          "usd": 0.01998,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01998
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 4,
+          "t": 1794301200,
+          "usd": 0.252703,
+          "jobs": 8,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02718,
+            "sandbox:macos-arm64-12cpu-32gb": 0.225523
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 5,
+          "t": 1794304800,
+          "usd": 0.671534,
+          "jobs": 10,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04257,
+            "sandbox:macos-arm64-12cpu-32gb": 0.628964
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 6,
+          "t": 1794308400,
+          "usd": 0.01683,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01683
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 7,
+          "t": 1794312000,
+          "usd": 0.487457,
+          "jobs": 8,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02952,
+            "sandbox:macos-arm64-12cpu-32gb": 0.457937
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 8,
+          "t": 1794315600,
+          "usd": 0.059215,
+          "jobs": 10,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.05049,
+            "sandbox:linux-arm64-8cpu-32gb": 0.008725
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 9,
+          "t": 1794319200,
+          "usd": 0.826717,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01233,
+            "nvidia-nemotron-3.5-super": 0.00117,
+            "sandbox:macos-arm64-12cpu-32gb": 0.813217
+          },
+          "unpaid": 2,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 10,
+          "t": 1794322800,
+          "usd": 0.00495,
+          "jobs": 3,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.00495
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 11,
+          "t": 1794326400,
+          "usd": 0.02034,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02034
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 12,
+          "t": 1794330000,
+          "usd": 0.58907,
+          "jobs": 14,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.05139,
+            "sandbox:macos-arm64-12cpu-32gb": 0.53768
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 13,
+          "t": 1794333600,
+          "usd": 0.04941,
+          "jobs": 15,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04608,
+            "nvidia-nemotron-3.5-super": 0.00333
+          },
+          "unpaid": 2,
+          "unpaid_expected": 2,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 14,
+          "t": 1794337200,
+          "usd": 0.106283,
+          "jobs": 21,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.09468,
+            "sandbox:linux-arm64-4cpu-16gb": 0.011603
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 15,
+          "t": 1794340800,
+          "usd": 0.080735,
+          "jobs": 12,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.05121,
+            "sandbox:linux-arm64-8cpu-32gb": 0.029525
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 16,
+          "t": 1794344400,
+          "usd": 0.06174,
+          "jobs": 15,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.06174
+          },
+          "unpaid": 2,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 17,
+          "t": 1794348000,
+          "usd": 0.05265,
+          "jobs": 11,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.05265
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 18,
+          "t": 1794351600,
+          "usd": 0.057828,
+          "jobs": 12,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03924,
+            "sandbox:linux-arm64-4cpu-16gb": 0.018588
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 19,
+          "t": 1794355200,
+          "usd": 0.07173,
+          "jobs": 14,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.07173
+          },
+          "unpaid": 1,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 20,
+          "t": 1794358800,
+          "usd": 0.515102,
+          "jobs": 8,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03078,
+            "sandbox:macos-arm64-12cpu-32gb": 0.484322
+          },
+          "unpaid": 1,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 21,
+          "t": 1794362400,
+          "usd": 0.05787,
+          "jobs": 9,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.05787
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 22,
+          "t": 1794366000,
+          "usd": 0.02844,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02844
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 23,
+          "t": 1794369600,
+          "usd": 0.018,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.018
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        }
+      ]
+    },
+    {
+      "day": "2026-11-11",
+      "usd": 5.037902,
+      "jobs": 219,
+      "unpaid": 24,
+      "hours": [
+        {
+          "hour": 0,
+          "t": 1794373200,
+          "usd": 0.03737,
+          "jobs": 7,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02502,
+            "sandbox:linux-arm64-4cpu-16gb": 0.01235
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 1,
+          "t": 1794376800,
+          "usd": 0.238377,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02925,
+            "sandbox:macos-arm64-12cpu-32gb": 0.209127
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 2,
+          "t": 1794380400,
+          "usd": 0.0117,
+          "jobs": 3,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.0117
+          },
+          "unpaid": 3,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 3,
+          "t": 1794384000,
+          "usd": 0.522144,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02358,
+            "sandbox:macos-arm64-12cpu-32gb": 0.498564
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 4,
+          "t": 1794387600,
+          "usd": 0.664054,
+          "jobs": 8,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04095,
+            "sandbox:macos-arm64-12cpu-32gb": 0.623104
+          },
+          "unpaid": 2,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 5,
+          "t": 1794391200,
+          "usd": 0.02835,
+          "jobs": 7,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02835
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 6,
+          "t": 1794394800,
+          "usd": 0.00315,
+          "jobs": 1,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.00315
+          },
+          "unpaid": 2,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 7,
+          "t": 1794398400,
+          "usd": 0.626064,
+          "jobs": 11,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.05868,
+            "sandbox:macos-arm64-12cpu-32gb": 0.567384
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 8,
+          "t": 1794402000,
+          "usd": 0.07875,
+          "jobs": 7,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.07875
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 9,
+          "t": 1794405600,
+          "usd": 0.03213,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03213
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 10,
+          "t": 1794409200,
+          "usd": 0.612604,
+          "jobs": 7,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02943,
+            "sandbox:macos-arm64-12cpu-32gb": 0.583174
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 11,
+          "t": 1794412800,
+          "usd": 0.00828,
+          "jobs": 3,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.00828
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 12,
+          "t": 1794416400,
+          "usd": 0.059055,
+          "jobs": 12,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04725,
+            "sandbox:linux-arm64-4cpu-16gb": 0.011805
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 13,
+          "t": 1794420000,
+          "usd": 0.098339,
+          "jobs": 15,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.06138,
+            "sandbox:linux-arm64-8cpu-32gb": 0.036959
+          },
+          "unpaid": 1,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 14,
+          "t": 1794423600,
+          "usd": 0.02421,
+          "jobs": 8,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02421
+          },
+          "unpaid": 2,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 15,
+          "t": 1794427200,
+          "usd": 0.488532,
+          "jobs": 22,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.11016,
+            "sandbox:macos-arm64-12cpu-32gb": 0.378372
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 16,
+          "t": 1794430800,
+          "usd": 0.12168,
+          "jobs": 17,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.11628,
+            "nvidia-nemotron-3.5-super": 0.0054
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 17,
+          "t": 1794434400,
+          "usd": 0.10764,
+          "jobs": 20,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.10764
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 18,
+          "t": 1794438000,
+          "usd": 0.663953,
+          "jobs": 13,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04995,
+            "sandbox:macos-arm64-12cpu-32gb": 0.614003
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 19,
+          "t": 1794441600,
+          "usd": 0.084989,
+          "jobs": 11,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.05733,
+            "sandbox:linux-arm64-8cpu-32gb": 0.027659
+          },
+          "unpaid": 2,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 20,
+          "t": 1794445200,
+          "usd": 0.419881,
+          "jobs": 9,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01818,
+            "nvidia-nemotron-3.5-super": 0.0153,
+            "sandbox:macos-arm64-12cpu-32gb": 0.386401
+          },
+          "unpaid": 2,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 21,
+          "t": 1794448800,
+          "usd": 0.04077,
+          "jobs": 9,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04077
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 22,
+          "t": 1794452400,
+          "usd": 0.02961,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02961
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 23,
+          "t": 1794456000,
+          "usd": 0.03627,
+          "jobs": 6,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03627
+          },
+          "unpaid": 2,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        }
+      ]
+    },
+    {
+      "day": "2026-11-12",
+      "usd": 2.996058,
+      "jobs": 183,
+      "unpaid": 9,
+      "hours": [
+        {
+          "hour": 0,
+          "t": 1794459600,
+          "usd": 0.0495,
+          "jobs": 10,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.0495
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 1,
+          "t": 1794463200,
+          "usd": 0.02493,
+          "jobs": 4,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02493
+          },
+          "unpaid": 4,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 2,
+          "t": 1794466800,
+          "usd": 0.02637,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01818,
+            "nvidia-nemotron-3.5-super": 0.00819
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 3,
+          "t": 1794470400,
+          "usd": 0.0351,
+          "jobs": 7,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03168,
+            "nvidia-nemotron-3.5-super": 0.00342
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 4,
+          "t": 1794474000,
+          "usd": 0.04527,
+          "jobs": 8,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04527
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 5,
+          "t": 1794477600,
+          "usd": 0.02637,
+          "jobs": 5,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02637
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 6,
+          "t": 1794481200,
+          "usd": 0.370958,
+          "jobs": 4,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.00963,
+            "sandbox:macos-arm64-12cpu-32gb": 0.361328
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 7,
+          "t": 1794484800,
+          "usd": 0.358199,
+          "jobs": 9,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.02781,
+            "sandbox:linux-arm64-4cpu-16gb": 0.015203,
+            "sandbox:macos-arm64-12cpu-32gb": 0.315186
+          },
+          "unpaid": 1,
+          "unpaid_expected": 1,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 8,
+          "t": 1794488400,
+          "usd": 0.453174,
+          "jobs": 12,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.03348,
+            "sandbox:linux-arm64-8cpu-32gb": 0.031023,
+            "sandbox:macos-arm64-12cpu-32gb": 0.388671
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 9,
+          "t": 1794492000,
+          "usd": 0.036699,
+          "jobs": 7,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.01746,
+            "sandbox:linux-arm64-4cpu-16gb": 0.004954,
+            "sandbox:linux-arm64-8cpu-32gb": 0.014285
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 10,
+          "t": 1794495600,
+          "usd": 0.04275,
+          "jobs": 9,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04275
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 11,
+          "t": 1794499200,
+          "usd": 0.0324,
+          "jobs": 8,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.0324
+          },
+          "unpaid": 1,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 12,
+          "t": 1794502800,
+          "usd": 0.04275,
+          "jobs": 12,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04275
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 13,
+          "t": 1794506400,
+          "usd": 0.05841,
+          "jobs": 16,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.05841
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 14,
+          "t": 1794510000,
+          "usd": 0.087238,
+          "jobs": 16,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.07272,
+            "sandbox:linux-arm64-8cpu-32gb": 0.014518
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 15,
+          "t": 1794513600,
+          "usd": 0.084869,
+          "jobs": 15,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.07578,
+            "sandbox:linux-arm64-4cpu-16gb": 0.009089
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 16,
+          "t": 1794517200,
+          "usd": 0.587992,
+          "jobs": 17,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.09468,
+            "sandbox:macos-arm64-12cpu-32gb": 0.493312
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 17,
+          "t": 1794520800,
+          "usd": 0.574579,
+          "jobs": 9,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.04725,
+            "sandbox:macos-arm64-12cpu-32gb": 0.527329
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        },
+        {
+          "hour": 18,
+          "t": 1794524400,
+          "usd": 0.0585,
+          "jobs": 10,
+          "by": {
+            "gemma-4-26b-qat-4bit": 0.05382,
+            "nvidia-nemotron-3.5-super": 0.00468
+          },
+          "unpaid": 0,
+          "unpaid_expected": 0,
+          "online": true,
+          "warm": [
+            "gemma-4-26b-qat-4bit"
+          ]
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "t": 1793835670,
+      "kind": "restart"
+    },
+    {
+      "t": 1794448870,
+      "kind": "boot"
+    },
+    {
+      "t": 1794510870,
+      "kind": "start"
+    }
+  ],
+  "scores": {
+    "online_hours_7d": 167,
+    "hours_with_work_7d": 167,
+    "work_pct_7d": 100,
+    "estimates_checked": 180,
+    "in_range_pct": 21,
+    "within_2x_pct": 14
+  }
+}

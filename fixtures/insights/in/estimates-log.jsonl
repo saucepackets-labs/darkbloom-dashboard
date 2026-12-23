@@ -1,0 +1,180 @@
+{"h":498419,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.110531,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498419,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.038822,"low":0.012,"high":0.078,"source":"network"}
+{"h":498419,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.045957,"low":0.012,"high":0.065,"source":"network"}
+{"h":498420,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.082201,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498420,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.056901,"low":0.012,"high":0.078,"source":"network"}
+{"h":498420,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.026884,"low":0.012,"high":0.065,"source":"network"}
+{"h":498421,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.067081,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498421,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.023207,"low":0.012,"high":0.078,"source":"network"}
+{"h":498421,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.026737,"low":0.012,"high":0.065,"source":"network"}
+{"h":498422,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.083183,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498422,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.054364,"low":0.012,"high":0.078,"source":"network"}
+{"h":498422,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.033958,"low":0.012,"high":0.065,"source":"network"}
+{"h":498423,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.112155,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498423,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.021376,"low":0.012,"high":0.078,"source":"network"}
+{"h":498423,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.039685,"low":0.012,"high":0.065,"source":"network"}
+{"h":498424,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.056763,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498424,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.030508,"low":0.012,"high":0.078,"source":"network"}
+{"h":498424,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.043077,"low":0.012,"high":0.065,"source":"network"}
+{"h":498425,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.10328,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498425,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.058068,"low":0.012,"high":0.078,"source":"network"}
+{"h":498425,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.022169,"low":0.012,"high":0.065,"source":"network"}
+{"h":498426,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.094503,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498426,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.05211,"low":0.012,"high":0.078,"source":"network"}
+{"h":498426,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.022633,"low":0.012,"high":0.065,"source":"network"}
+{"h":498427,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.113553,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498427,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.041148,"low":0.012,"high":0.078,"source":"network"}
+{"h":498427,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.032653,"low":0.012,"high":0.065,"source":"network"}
+{"h":498428,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.099358,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498428,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.023185,"low":0.012,"high":0.078,"source":"network"}
+{"h":498428,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.032177,"low":0.012,"high":0.065,"source":"network"}
+{"h":498429,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.104718,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498429,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.039196,"low":0.012,"high":0.078,"source":"network"}
+{"h":498429,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.040379,"low":0.012,"high":0.065,"source":"network"}
+{"h":498430,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.086709,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498430,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.041497,"low":0.012,"high":0.078,"source":"network"}
+{"h":498430,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.048889,"low":0.012,"high":0.065,"source":"network"}
+{"h":498431,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.066477,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498431,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.041957,"low":0.012,"high":0.078,"source":"network"}
+{"h":498431,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.046948,"low":0.012,"high":0.065,"source":"network"}
+{"h":498432,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.056934,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498432,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.033448,"low":0.012,"high":0.078,"source":"network"}
+{"h":498432,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.046255,"low":0.012,"high":0.065,"source":"network"}
+{"h":498433,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.070093,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498433,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.023378,"low":0.012,"high":0.078,"source":"network"}
+{"h":498433,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.027643,"low":0.012,"high":0.065,"source":"network"}
+{"h":498434,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.052482,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498434,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.036233,"low":0.012,"high":0.078,"source":"network"}
+{"h":498434,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.022575,"low":0.012,"high":0.065,"source":"network"}
+{"h":498435,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.083758,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498435,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.048702,"low":0.012,"high":0.078,"source":"network"}
+{"h":498435,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.037358,"low":0.012,"high":0.065,"source":"network"}
+{"h":498436,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.082189,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498436,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.046996,"low":0.012,"high":0.078,"source":"network"}
+{"h":498436,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.027584,"low":0.012,"high":0.065,"source":"network"}
+{"h":498437,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.064029,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498437,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.035591,"low":0.012,"high":0.078,"source":"network"}
+{"h":498437,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.043676,"low":0.012,"high":0.065,"source":"network"}
+{"h":498438,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.074396,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498438,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.03492,"low":0.012,"high":0.078,"source":"network"}
+{"h":498438,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.038259,"low":0.012,"high":0.065,"source":"network"}
+{"h":498439,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.050504,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498439,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.048758,"low":0.012,"high":0.078,"source":"network"}
+{"h":498439,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.0258,"low":0.012,"high":0.065,"source":"network"}
+{"h":498440,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.101208,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498440,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.045098,"low":0.012,"high":0.078,"source":"network"}
+{"h":498440,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.027304,"low":0.012,"high":0.065,"source":"network"}
+{"h":498441,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.109153,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498441,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.023149,"low":0.012,"high":0.078,"source":"network"}
+{"h":498441,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.023109,"low":0.012,"high":0.065,"source":"network"}
+{"h":498442,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.084997,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498442,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.025961,"low":0.012,"high":0.078,"source":"network"}
+{"h":498442,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.027624,"low":0.012,"high":0.065,"source":"network"}
+{"h":498443,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.064129,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498443,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.034152,"low":0.012,"high":0.078,"source":"network"}
+{"h":498443,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.032949,"low":0.012,"high":0.065,"source":"network"}
+{"h":498444,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.119038,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498444,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.024135,"low":0.012,"high":0.078,"source":"network"}
+{"h":498444,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.036645,"low":0.012,"high":0.065,"source":"network"}
+{"h":498445,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.055151,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498445,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.057555,"low":0.012,"high":0.078,"source":"network"}
+{"h":498445,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.025252,"low":0.012,"high":0.065,"source":"network"}
+{"h":498446,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.11961,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498446,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.04526,"low":0.012,"high":0.078,"source":"network"}
+{"h":498446,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.04597,"low":0.012,"high":0.065,"source":"network"}
+{"h":498447,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.05861,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498447,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.053257,"low":0.012,"high":0.078,"source":"network"}
+{"h":498447,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.024857,"low":0.012,"high":0.065,"source":"network"}
+{"h":498448,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.079653,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498448,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.037476,"low":0.012,"high":0.078,"source":"network"}
+{"h":498448,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.041708,"low":0.012,"high":0.065,"source":"network"}
+{"h":498449,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.064206,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498449,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.05885,"low":0.012,"high":0.078,"source":"network"}
+{"h":498449,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.024904,"low":0.012,"high":0.065,"source":"network"}
+{"h":498450,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.057509,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498450,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.043608,"low":0.012,"high":0.078,"source":"network"}
+{"h":498450,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.034273,"low":0.012,"high":0.065,"source":"network"}
+{"h":498451,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.11973,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498451,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.048909,"low":0.012,"high":0.078,"source":"network"}
+{"h":498451,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.045515,"low":0.012,"high":0.065,"source":"network"}
+{"h":498452,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.071679,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498452,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.058016,"low":0.012,"high":0.078,"source":"network"}
+{"h":498452,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.038704,"low":0.012,"high":0.065,"source":"network"}
+{"h":498453,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.094284,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498453,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.055269,"low":0.012,"high":0.078,"source":"network"}
+{"h":498453,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.031109,"low":0.012,"high":0.065,"source":"network"}
+{"h":498454,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.081833,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498454,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.053043,"low":0.012,"high":0.078,"source":"network"}
+{"h":498454,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.049196,"low":0.012,"high":0.065,"source":"network"}
+{"h":498455,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.079732,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498455,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.04525,"low":0.012,"high":0.078,"source":"network"}
+{"h":498455,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.039688,"low":0.012,"high":0.065,"source":"network"}
+{"h":498456,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.062681,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498456,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.02415,"low":0.012,"high":0.078,"source":"network"}
+{"h":498456,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.02203,"low":0.012,"high":0.065,"source":"network"}
+{"h":498457,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.100901,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498457,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.057238,"low":0.012,"high":0.078,"source":"network"}
+{"h":498457,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.04919,"low":0.012,"high":0.065,"source":"network"}
+{"h":498458,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.051094,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498458,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.041488,"low":0.012,"high":0.078,"source":"network"}
+{"h":498458,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.021405,"low":0.012,"high":0.065,"source":"network"}
+{"h":498459,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.06672,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498459,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.047548,"low":0.012,"high":0.078,"source":"network"}
+{"h":498459,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.026978,"low":0.012,"high":0.065,"source":"network"}
+{"h":498460,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.05166,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498460,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.038959,"low":0.012,"high":0.078,"source":"network"}
+{"h":498460,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.027712,"low":0.012,"high":0.065,"source":"network"}
+{"h":498461,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.118453,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498461,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.032456,"low":0.012,"high":0.078,"source":"network"}
+{"h":498461,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.022971,"low":0.012,"high":0.065,"source":"network"}
+{"h":498462,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.063811,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498462,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.03109,"low":0.012,"high":0.078,"source":"network"}
+{"h":498462,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.049683,"low":0.012,"high":0.065,"source":"network"}
+{"h":498463,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.100324,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498463,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.049842,"low":0.012,"high":0.078,"source":"network"}
+{"h":498463,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.049093,"low":0.012,"high":0.065,"source":"network"}
+{"h":498464,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.060922,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498464,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.038291,"low":0.012,"high":0.078,"source":"network"}
+{"h":498464,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.0434,"low":0.012,"high":0.065,"source":"network"}
+{"h":498465,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.111921,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498465,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.040799,"low":0.012,"high":0.078,"source":"network"}
+{"h":498465,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.045773,"low":0.012,"high":0.065,"source":"network"}
+{"h":498466,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.078729,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498466,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.029491,"low":0.012,"high":0.078,"source":"network"}
+{"h":498466,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.040519,"low":0.012,"high":0.065,"source":"network"}
+{"h":498467,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.070843,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498467,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.036458,"low":0.012,"high":0.078,"source":"network"}
+{"h":498467,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.044296,"low":0.012,"high":0.065,"source":"network"}
+{"h":498468,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.09617,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498468,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.044997,"low":0.012,"high":0.078,"source":"network"}
+{"h":498468,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.034269,"low":0.012,"high":0.065,"source":"network"}
+{"h":498469,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.085464,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498469,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.034135,"low":0.012,"high":0.078,"source":"network"}
+{"h":498469,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.046056,"low":0.012,"high":0.065,"source":"network"}
+{"h":498470,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.074086,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498470,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.044562,"low":0.012,"high":0.078,"source":"network"}
+{"h":498470,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.032059,"low":0.012,"high":0.065,"source":"network"}
+{"h":498471,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.104354,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498471,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.039673,"low":0.012,"high":0.078,"source":"network"}
+{"h":498471,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.04846,"low":0.012,"high":0.065,"source":"network"}
+{"h":498472,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.074857,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498472,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.034386,"low":0.012,"high":0.078,"source":"network"}
+{"h":498472,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.0454,"low":0.012,"high":0.065,"source":"network"}
+{"h":498473,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.061944,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498473,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.048153,"low":0.012,"high":0.078,"source":"network"}
+{"h":498473,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.048372,"low":0.012,"high":0.065,"source":"network"}
+{"h":498474,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.070456,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498474,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.030629,"low":0.012,"high":0.078,"source":"network"}
+{"h":498474,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.034026,"low":0.012,"high":0.065,"source":"network"}
+{"h":498475,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.065939,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498475,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.026284,"low":0.012,"high":0.078,"source":"network"}
+{"h":498475,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.037115,"low":0.012,"high":0.065,"source":"network"}
+{"h":498476,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.081684,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498476,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.051222,"low":0.012,"high":0.078,"source":"network"}
+{"h":498476,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.02081,"low":0.012,"high":0.065,"source":"network"}
+{"h":498477,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.109224,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498477,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.053512,"low":0.012,"high":0.078,"source":"network"}
+{"h":498477,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.036806,"low":0.012,"high":0.065,"source":"network"}
+{"h":498478,"model":"gemma-4-26b-qat-4bit","usd_per_hour":0.110952,"low":0.03,"high":0.156,"source":"this Studio"}
+{"h":498478,"model":"nvidia-nemotron-3.5-super","usd_per_hour":0.03274,"low":0.012,"high":0.078,"source":"network"}
+{"h":498478,"model":"EigenLabs/Qwen3.8-27B-4bit-mtp","usd_per_hour":0.046198,"low":0.012,"high":0.065,"source":"network"}

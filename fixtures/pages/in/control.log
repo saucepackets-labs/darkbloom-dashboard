@@ -1,0 +1,8 @@
+2026-11-10 10:52:25 owner@example.com (dashboard): quiet 1 min
+2026-11-10 10:52:25 owner@example.com (dashboard): quiet 1 min -> ok: }
+2026-11-10 13:39:05 owner@example.com (dashboard): refresh
+2026-11-10 13:39:12 owner@example.com (dashboard): refresh -> ok: dashboard data refreshed
+2026-11-11 00:45:45 denied GET /api/live from no Tailscale login (127.0.0.1)
+2026-11-11 17:25:45 denied GET / from visitor@example.com (127.0.0.1)
+2026-11-11 20:12:25 owner@example.com (dashboard): quiet off -> ok: quiet mode ended
+2026-11-12 17:57:25 control server started on 127.0.0.1:8790

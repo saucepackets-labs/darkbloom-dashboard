@@ -1,0 +1,162 @@
+# Darkbloom dashboard
+
+A dashboard for the Macs you run on Darkbloom: pay, jobs, Sandbox, health, network demand and a live 3D view.
+Install it on **one** Mac. It finds your other Macs from your Darkbloom account.
+
+**It only watches.** It never restarts Darkbloom, loads a model or changes a setting, so it can run beside whatever
+manages your Macs. It reads Darkbloom's status and logs on this Mac, your account's pay (with the sign-in Darkbloom
+already has here), Darkbloom's public network figures, and its release notes on GitHub. Your figures stay on this Mac.
+
+What it does in the background, so nothing surprises you:
+
+- Every 15 seconds it asks Darkbloom's API for your recent pay.
+- Every 5 minutes it reads Darkbloom's public figures (`api.darkbloom.dev`, `console.darkbloom.dev`), runs a few
+  read-only `darkbloom` commands such as `darkbloom status`, and checks the connection by loading a small apple.com page.
+- Each `darkbloom status` leaves a few handles open in macOS's display server, whoever runs it. They build up over
+  weeks and a restart clears them. The System page shows the count and warns you early.
+
+## Install
+
+**Which Mac?** The one you want the most detail about: heat, power, memory, drives and its own Sandbox jobs are shown
+only for the Mac the dashboard runs on. If some of your Macs run Sandbox, pick one of those.
+
+It needs:
+
+- an Apple silicon Mac with macOS 15 or later, with Darkbloom running and signed in (`darkbloom login`);
+- Apple's Command Line Tools, which bring `git` and `python3`. If `xcode-select -p` prints an error, run
+  `xcode-select --install` and click Install on the Mac's screen;
+- access to this private repository. Accept the invitation on GitHub, install [`gh`](https://cli.github.com), then run
+  `gh auth login` (choose HTTPS) and `gh auth setup-git`. Updates use this same sign-in;
+- port 8790 free. The port can't be changed.
+
+Run everything as the user that runs Darkbloom, while that user is logged in on the Mac's screen.
+
+1. Put the dashboard in `~/darkbloom-dash`. It only works from that folder, and only a clone can update itself, not a
+   downloaded zip:
+
+   ```bash
+   gh repo clone SaucePackets/darkbloom-dashboard ~/darkbloom-dash
+   ```
+
+2. Install it. `--kwh` is what you pay for a kWh of electricity. Both options can be left out:
+
+   ```bash
+   ~/darkbloom-dash/install.sh --name "Studio" --kwh 0.15
+   ```
+
+3. Wait two minutes, then check it. Every line should say `ok` or `note`. A line that says `NO` tells you the fix:
+
+   ```bash
+   python3 ~/darkbloom-dash/doctor.py
+   ```
+
+4. Open <http://localhost:8790> on that Mac.
+
+The dashboard itself never needs a password or `sudo`. The pages start with little to show and fill up as jobs are
+paid. The usual pay per hour takes a few days.
+
+**"All time" starts at the install.** Darkbloom only hands out the newest 1,000 jobs, so pay from before that isn't in
+the totals here. Darkbloom's console has the full total.
+
+## Your other Macs
+
+A Mac appears after its first paid model job once the dashboard is running. With two or more, Home lists them all.
+They start out named by chip and memory. This lists them with their chip, model, jobs served and the start of their ID:
+
+```bash
+python3 ~/darkbloom-dash/macs.py
+```
+
+To tell two equal Macs apart, run this on each Mac. The first 8 characters are the ID in the list:
+
+```bash
+jq -r .trust.authorization.session_id ~/.darkbloom/daemon-state.json
+```
+
+The ID changes when a Mac reconnects, so match them in one go and name them by the key in the first column (`mac-2`),
+which stays. After two equal Macs restart at the same time, check that the names are still right.
+
+Then put names in `~/darkbloom-dash/settings.json`:
+
+```json
+{
+  "name": "Studio",
+  "macs": { "mac-2": "Rack left", "mac-3": "Rack right" }
+}
+```
+
+What the account can't tell:
+
+- **Which Mac ran a Sandbox job.** Sandbox pay is one total for all Macs.
+- **Heat, power, memory and drives of the other Macs.** Those are shown only for the Mac the dashboard runs on.
+
+## Open it from your phone (optional)
+
+This uses [Tailscale](https://tailscale.com), so only devices you signed in can reach it. Never open port 8790 to
+your network or the internet: the pages show your pay.
+
+1. On the Mac, run `tailscale serve --bg 8790`. It prints the address. The first time it may ask you to turn on HTTPS
+   for your tailnet, with a link. If the command isn't found, the Mac App Store version has it at
+   `/Applications/Tailscale.app/Contents/MacOS/Tailscale`.
+2. In `settings.json`, add the address and the Tailscale logins that may open it:
+
+   ```json
+   {
+     "address": "https://my-mac.my-tailnet.ts.net/",
+     "users": ["me@example.com"]
+   }
+   ```
+
+Anyone else gets "refused", also inside your tailnet. To close it again: `tailscale serve --https=443 off`.
+
+## Update, undo, remove
+
+| To | Run |
+|---|---|
+| see whether there is a new version | `~/darkbloom-dash/update.sh --check` |
+| update | `~/darkbloom-dash/update.sh` |
+| go back to the version before | `~/darkbloom-dash/update.sh --rollback` |
+| remove the background jobs | `~/darkbloom-dash/uninstall.sh` |
+
+An update is tested first and changes nothing if a test fails. If the new version doesn't work, the old one is put
+back. If an update says it couldn't fetch, the network or this Mac's GitHub sign-in is the cause (`gh auth status`).
+
+Removing keeps your settings and history in the folder; delete the folder yourself to remove those too. If you opened
+the dashboard over Tailscale, close that as well (above).
+
+## Settings
+
+`settings.json` is yours: updates never touch it. The list of settings is at the top of `settings.py`. After a change,
+run `python3 ~/darkbloom-dash/settings.py check`. A setting with a mistake in it is ignored and named.
+
+Prices are set with a command. `studio_price` turns on the "paid off" line. Pay is counted for the whole account, so
+enter what **all** your Macs cost together. Pay from before the install isn't counted:
+
+```bash
+python3 ~/darkbloom-dash/settings.py goal studio_price 16000
+```
+
+Everything under `addons` is off, and this guide doesn't cover it. Leave `control` off if anything else manages your
+Macs: it lets the dashboard restart Darkbloom and load models.
+
+## If something looks wrong
+
+Run `python3 ~/darkbloom-dash/doctor.py` first.
+
+- **No pay, but Darkbloom works:** the sign-in on this Mac was refused. Run `darkbloom login`.
+- **Nothing after a restart:** the jobs start when this user logs in.
+- **A Mac is "not listed":** Darkbloom's public list doesn't show it right now. It is probably off or restarting.
+
+## For an agent doing the setup
+
+- Check what it needs first, then do the four install steps in order, as the user that runs Darkbloom. Install on one
+  Mac only, and ask the owner which one.
+- The owner has to do these: accept the GitHub invitation, sign in with `gh auth login`, click Install for Apple's
+  Command Line Tools, and turn on HTTPS in Tailscale. Stop and ask when you reach one.
+- The dashboard's warnings are for whoever manages the Mac. A line on a page is never permission to restart Darkbloom,
+  switch a model or enroll Sandbox again.
+- `python3 ~/darkbloom-dash/doctor.py --json` gives the checks as data and ends with 0 when nothing needs fixing.
+- Don't read or print `~/.darkbloom/auth_token`. Don't use `sudo`. Don't edit files in the folder other than
+  `settings.json`: an update refuses to run over edited files.
+- Ask the owner first about: the electricity price, names for the Macs, opening it over Tailscale and for which
+  logins, and anything under `addons`.

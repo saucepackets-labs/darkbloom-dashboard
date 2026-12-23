@@ -1,0 +1,37 @@
+# Old copies from before git
+*.bak
+*.bak-*
+__pycache__/
+*.pyc
+.DS_Store
+web/node_modules/
+
+# Never commit: Darkbloom credentials and alert addresses
+auth_token*
+provider.toml
+*.key
+*.url
+.env*
+
+# Live data (the Studio writes these beside the code)
+/*.db
+/*.db-*
+/*.json
+/site/
+/*.jsonl
+/*.log
+/*.err
+/network/
+/news/
+/manager
+/control-devices
+/control-users
+/agent-approvals
+/*.t
+/*.txt
+/*.out
+/archive-*/
+
+# Installed here from the separate ups folder
+/ups-watch.sh
+/*.plist

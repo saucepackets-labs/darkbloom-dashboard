@@ -1,0 +1,22 @@
+{
+  "name": "Studio",
+  "address": "https://studio.example.ts.net/",
+  "users": ["owner@example.com"],
+  "local_view": false,
+  "service_prefix": "dev.example",
+  "leaderboard_name": "example-otter-1000",
+  "leaderboard_label": "Family",
+  "chip": "Apple M5 Max",
+  "memory_gb": 128,
+  "sandbox": true,
+  "drives": [
+    {"key": "external", "name": "Cache SSD", "path": "/Volumes/Cache SSD", "use": "Darkbloom's prompt cache"},
+    {"key": "sandbox_ssd", "name": "Sandbox SSD", "path": "/Volumes/Sandbox SSD", "use": "Sandbox VM disks and images", "model": "Samsung SSD 9100 PRO"}
+  ],
+  "addons": {
+    "control": true,
+    "ups": {"max_watts": 900},
+    "backups": {"log": "~/Backups/receive.log", "items": [{"name": "NAS backup", "prefix": "nas-"}, {"name": "Pi backup", "prefix": "pi-"}]},
+    "helper": {"name": "Helper"}
+  }
+}
