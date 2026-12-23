@@ -33,7 +33,7 @@ Run everything as the user that runs Darkbloom, while that user is logged in on 
    downloaded zip:
 
    ```bash
-   git clone https://github.com/saucepackets-labs/darkbloom-dashboard.git ~/darkbloom-dash
+   git clone https://github.com/SaucePackets/darkbloom-dashboard.git ~/darkbloom-dash
    ```
 
 2. Install it. `--kwh` is what you pay for a kWh of electricity. Both options can be left out:
