@@ -174,6 +174,11 @@ class FirstMinutes(Base):
 
 
 class Install(Base):
+    def test_every_backend_script_can_be_run(self):               # patterns failed: "Permission denied"
+        for n in os.listdir(testenv.CODE):
+            if n.endswith(".sh"):
+                self.assertTrue(os.access(os.path.join(testenv.CODE, n), os.X_OK), n)
+
     def test_installer_fills_in_the_jobs(self):
         d = os.path.realpath(self.use({"service_prefix": "dev.sample", "web_dir": None}))
         for n in ("backend/settings.py", "install.sh", "uninstall.sh", "backend/launchd", "frontend/dist"):
