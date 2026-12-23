@@ -30,7 +30,7 @@ ${m.since != null ? `<text x="91.5" y="81" text-anchor="middle">LAST JOB</text><
 }
 
 const ringWords = (r, fresh) => (!r ? "" : r.busy != null ? `${num(r.busy)} of ${num(r.n)} Macs busy` : `${num(r.n)} Macs${fresh ? "" : " · not checked lately"}`);
-const macWords = (m) => (m.words ? m.words : m.link === "unknown" ? "not heard from" : m.link === "down" ? "no jobs coming" : m.act === "sandbox" ? "running Sandbox" : m.model === "none" ? "no model loaded" : m.model === "paused" ? "model paused" : m.act === "model" ? "running model jobs" : "waiting for jobs");
+const macWords = (m) => (m.words ? m.words : m.link === "unknown" ? "not heard from" : m.link === "down" ? "no jobs coming" : m.act === "sandbox" ? "running Sandbox" : m.model === "none" ? "no model loaded" : m.model === "paused" ? (m.act === "loading" ? "model reloading" : "model paused") : m.act === "model" ? "running model jobs" : "waiting for jobs");
 
 export default function Room({ home, live }) {
   const sandbox = useFile("sandbox"), market = useFile("market");

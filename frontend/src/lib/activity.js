@@ -6,6 +6,17 @@ import { freshLive } from "./board.js";
 
 export const SERVING_S = 120;   // a model job this recent still counts as "running model jobs"
 
+// Nothing loaded, and that's expected: Darkbloom loads the model again on the next request after a
+// Sandbox job, or is loading it now. The same 10 minutes as the health check (advisor.py), and its
+// own word when it has one, so the header can't be red while the check says all is well.
+export function reloading(L) {
+  const S = L && L.sandbox;
+  if (!S || S.running) return false;
+  if (S.ended_at && L.now - S.ended_at < 600) return true;
+  const st = L.status, c = st && L.now - st.at <= 60 && st.why && Array.isArray(st.why.checks) ? st.why.checks.find((x) => x && x.id === "loaded") : null;
+  return !!c && c.level === "info";
+}
+
 // loaded: names of the loaded models, or null when not known. lastSb: when the last Sandbox job paid.
 export function activity(live, nowS, { loaded = null, accepting = true, lastSb = 0 } = {}) {
   const L = freshLive(live, nowS);
@@ -31,6 +42,7 @@ export function activity(live, nowS, { loaded = null, accepting = true, lastSb =
   const sb = lane("sb", false, join(accepting ? "Ready, no job now" : "Not taking jobs", lastSb ? `last ${mins(Math.max(0, nowS - lastSb))} ago` : null));
   const serving = answers > 0 || (since != null && since < SERVING_S);
   // a job a minute ago doesn't mean one can come now: nothing loaded beats "running"
+  if (loaded && !loaded.length && !answers && reloading(L)) return { kind: "loading", word: "Model reloading", head: "Model reloading", lanes: [sb, lane("inf", false, "Loads on the next request")] };
   if (loaded && !loaded.length && !reloaded) return { kind: "none", word: "No model loaded", head: "No model loaded", lanes: [sb, lane("inf", false, "Nothing loaded")] };
   if (serving) return { kind: "model", word: "Model jobs", head: "Running model jobs", lanes: [sb, lane("inf", true, join(names, answers ? `answering ${answers} now` : `last answer ${mins(since)} ago`))] };
   if (reloaded) return { kind: "loading", word: "Model reloaded", head: `${names || "Model"} reloaded`, lanes: [sb, lane("inf", false, "Jobs coming back")] };

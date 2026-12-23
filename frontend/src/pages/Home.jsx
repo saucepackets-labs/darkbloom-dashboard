@@ -1,4 +1,5 @@
 import { MAC, here } from "../lib/mac.js";
+import { reloading } from "../lib/activity.js";
 import { pickMacs, macRows, macsHead, sharedRows, macTotal } from "../lib/macs.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usd, usdSmart, num, mins, ago, srvNow, tm, dshort, ymdLocal, modelName, modelColor, sandboxType, sameModel, MODEL_NAMES, perHour } from "../lib/format.js";
@@ -134,7 +135,7 @@ function HomeDetails({ h, L }) {
 }
 
 // The live words for this Mac; the public list's words when the live feed is off.
-const hereState = (L, liveOn, sb, loaded) => (!liveOn ? null : sb ? { kind: "sandbox", words: "running Sandbox" } : !loaded.length ? { kind: "down", words: "no model loaded" }
+const hereState = (L, liveOn, sb, loaded) => (!liveOn ? null : sb ? { kind: "sandbox", words: "running Sandbox" } : !loaded.length ? (reloading(L) ? { kind: "ready", words: "model reloading" } : { kind: "down", words: "no model loaded" })
   : L.jobs_10m > 0 ? { kind: "model", words: "running model jobs" } : { kind: "ready", words: "ready, no job now" });
 
 // Every Mac on the account and what it earned (2026-12-23). The lines add up to the account's total.

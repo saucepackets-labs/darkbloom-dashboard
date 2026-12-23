@@ -4,7 +4,7 @@ import { Popover } from "@base-ui/react/popover";
 import { toast } from "sonner";
 import { usePageData, useLive, useHash, fetchMe, fetchJobs, postAction } from "./lib/data.js";
 import { ago, srvNow, modelName } from "./lib/format.js";
-import { activity } from "./lib/activity.js";
+import { activity, reloading } from "./lib/activity.js";
 import { offlineStatus } from "./lib/fresh.js";
 import { PageSkeleton, Banner, PageGuard } from "./components/ui.jsx";
 import { IconChevronDown, IconChevronRight } from "./components/icons.jsx";
@@ -54,7 +54,7 @@ function withLive(h, L, waited) {
 export function liveFlags(L) {
   const liveFresh = !!(L && srvNow() - L.now < 90);
   const sbLive = !!(liveFresh && L.sandbox && L.sandbox.running);
-  const jobsOk = !!(liveFresh && !sbLive && (L.now - L.last_job_at < 120 || (L.sandbox && L.sandbox.model_loaded_at && L.now - L.sandbox.model_loaded_at < 600)));
+  const jobsOk = !!(liveFresh && !sbLive && (L.now - L.last_job_at < 120 || (L.sandbox && L.sandbox.model_loaded_at && L.now - L.sandbox.model_loaded_at < 600) || reloading(L)));
   return { liveFresh, sbLive, jobsOk };
 }
 

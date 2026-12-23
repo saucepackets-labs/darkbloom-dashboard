@@ -117,3 +117,11 @@ test("new pay: nothing played back at first, then only newer jobs", () => {
   assert.equal(b.seen, 12);
   assert.deepEqual(b.jobs.map((j) => j.kind), ["inf", "sb"]);
 });
+
+test("after a Sandbox job the model reloading isn't a problem, until it stays away", () => {
+  const at = (s) => view({ live: live({ last_job_at: NOW - s - 200, sandbox: { running: false, ended_at: NOW - s } }, { now: { model: [], sandbox: { state: "ready", accepting: true } } }) });
+  const v = at(180);
+  assert.deepEqual([v.mode, v.head, v.macs[0].model, v.macs[0].act, v.mdl.bad], ["normal", "Model reloading", "paused", "loading", false]);
+  const late = at(700);
+  assert.deepEqual([late.head, late.macs[0].model, late.mdl.bad], ["No model jobs", "none", true]);
+});

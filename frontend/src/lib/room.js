@@ -11,7 +11,7 @@ import { pickMacs, macRows, macsHead } from "./macs.js";
 
 // A Mac without the Sandbox add-on has no Sandbox row.
 const laneless = (a, mac) => (mac.sandbox ? a : { ...a, lanes: a.lanes.filter((l) => l.key !== "sb") });
-import { activity } from "./activity.js";
+import { activity, reloading } from "./activity.js";
 import { groupChanges, chartMarks, inTimeRows } from "./events.js";
 
 const fin = Number.isFinite;
@@ -58,12 +58,12 @@ export function roomView({ home, live, sandbox, market, nowS, today, waited = 20
   const names = loaded.map(modelName).join(" + ");
   const reloaded = !!(S && !on && S.model_loaded_at && L.now - S.model_loaded_at < 600);
   const draining = holding && S.phase === "draining";
-  const model = !L ? "unknown" : on && !draining ? "paused" : loaded.length ? "on" : reloaded ? "paused" : stat ? "none" : "unknown";
+  const model = !L ? "unknown" : on && !draining ? "paused" : loaded.length ? "on" : reloaded || reloading(L) ? "paused" : stat ? "none" : "unknown";
 
   // ---- what needs him. A Sandbox job explains an unloaded model, a reload explains quiet minutes
   // (the same rules as Home and the header pill).
   const since = L && L.last_job_at ? Math.max(0, L.now - L.last_job_at) : null;
-  const explained = (id) => (on && ["loaded", "approved", "switch", "jobs"].includes(id)) || (id === "jobs" && !on && (reloaded || (since != null && since < 120)));
+  const explained = (id) => (on && ["loaded", "approved", "switch", "jobs"].includes(id)) || (id === "jobs" && !on && (reloaded || reloading(L) || (since != null && since < 120)));
   const alerts = roomAlerts((H.problems || []).filter((p) => p && !explained(p.id)));
   const needs = alerts.filter((a) => a.level !== "info");
   const linkDown = alerts.some((a) => LINK_DOWN.includes(a.id) && a.level !== "info");
@@ -157,7 +157,7 @@ export function roomView({ home, live, sandbox, market, nowS, today, waited = 20
   const thisMac = { name: MAC.name, modelName: names || null, slots, link, model, slot, since, act: act.kind, accepting: accepting && link === "ok" };
   const many = pickMacs(T, H);
   const rowsMacs = macRows(many, nowS, !L ? null : linkDown ? { kind: "down", words: "no jobs coming" } : on ? { kind: "sandbox", words: "running Sandbox" } : model === "none" ? { kind: "down", words: "no model loaded" }
-    : act.kind === "model" ? { kind: "model", words: "running model jobs" } : { kind: "ready", words: "ready, no job now" });
+    : !loaded.length && act.kind === "loading" ? { kind: "ready", words: "model reloading" } : act.kind === "model" ? { kind: "model", words: "running model jobs" } : { kind: "ready", words: "ready, no job now" });
   const other = (r) => ({ name: r.name, modelName: r.model, slots: [], link: ["gone", "unknown"].includes(r.kind) ? "unknown" : "ok", model: r.model ? "on" : "paused", slot: -1, since: null,
     act: r.kind === "model" ? "model" : "idle", accepting: true, words: r.words });
 
