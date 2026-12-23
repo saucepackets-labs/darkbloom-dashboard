@@ -140,6 +140,11 @@ To add something, such as sounds, without losing updates:
    update installs what is there.
 4. Once it's merged, `update.sh` brings it to your Mac like any other update.
 
+Everything in the repository is public. With [gitleaks](https://github.com/gitleaks/gitleaks) installed, run
+`git config core.hooksPath .githooks` once in your clone: commits and pushes then stop if they contain keys, tokens,
+email addresses, Tailscale or home network addresses. Put other words to keep out, such as names, in
+`.git/private-words`, one per line. That file is never uploaded.
+
 ## Settings
 
 Press **Settings** at the top of the System page to change names, prices, your leaderboard name and the benchmark. Names show
