@@ -8,7 +8,8 @@ import { ago } from "../lib/format.js";
 import { usd, usdSmart, num, tm, dshort, mins } from "../lib/format.js";
 import { MAC, drive, here } from "../lib/mac.js";
 import { MachineLive } from "../components/LiveTop.jsx";
-import { PageHeader } from "../components/ui.jsx";
+import { PageHeader, Banner } from "../components/ui.jsx";
+import { updateWords } from "../lib/updates.js";
 import { SimpleBars, TipRows } from "../components/Charts.jsx";
 
 // SSD writes (diskwrites.py): GB per day for each drive and for Darkbloom's processes. SSDs wear
@@ -86,6 +87,7 @@ function Versions({ vs }) {
 
 export default function System({ data: s, home, live }) {
   const [set, setSet] = useSettings();
+  const up = updateWords(s.update);
   const tl = s.timeline || [];
   const hl = s.homelab || {}, helper = hl.helper, backups = Array.isArray(hl.backups) ? hl.backups : [], ups = MAC.addons.ups;
   // Power: this Mac's own draw (SMC) once there's an hour of it, else the whole UPS (2026-11-30).
@@ -95,6 +97,10 @@ export default function System({ data: s, home, live }) {
     <>
       {/* A board like Home (2026-12-09, plans/2026-12-09-pages-as-boards.md) */}
       <PageHeader title="System" meta={<>{s.updated ? `Updated ${ago(s.updated)}` : null} <SettingsButton settings={set} onSaved={setSet} macs={pickMacs(live && live.pay && live.pay.totals, home)} all>Settings</SettingsButton></>} />
+      {up && up.title ? <div className="banners"><Banner title={up.title}>
+        <ul className="up-list">{s.update.changes.map((c, i) => <li key={i}>{c}</li>)}{up.more ? <li className="faint">{up.more}</li> : null}</ul>
+        {s.update.own ? <p>The code on {MAC.name} has changes of its own, so <code>update.sh</code> won't install this over them. The guide's "Your own changes" says what to do.</p> : <p>To install it, run <code>~/darkbloom-dash/update.sh</code> on {MAC.name}, or ask your agent to. It's tested first, and Darkbloom keeps running.</p>}
+      </Banner></div> : null}
       <MachineLive s={s} live={live} />
       <KpiRow tiles={systemTiles(s, live, { usd }).filter((t) => MAC.sandbox || t.key !== "sandbox").filter((t) => t.key !== "heat" || !(live && live.machine && live.machine.chip_temp_c != null))} />
       <Health L={live} s={s} />
@@ -122,6 +128,7 @@ export default function System({ data: s, home, live }) {
           {MAC.sandbox ? <div className="row"><span className="k">Sandbox add-on</span><span className="v">{(s.sandbox || {}).version || "—"} · {(s.sandbox || {}).state || "?"}</span></div> : null}
           {helper ? <div className="row"><span className="k">{helper.name}</span><span className="v">{helper.last ? `last visit ${helper.last.at.slice(11, 16)} · ${num(helper.today)} today` : "—"}</span></div> : null}
           {backups.map((b, i) => <div className="row" key={i}><span className="k">{b.name}</span><span className="v">{b.at ? `${b.at.slice(5, 16)} · ${b.size}` : "—"}</span></div>)}
+          {up ? <div className="row"><span className="k">This dashboard</span><span className="v">{up.row}</span></div> : null}
           <div className="row"><span className="k">Autopilot</span><span className="v">{(s.autopilot || {}).state || "—"}</span></div>
           {MAC.addons.control ? <div className="row"><span className="k">Watchdog restarts</span><span className="v">{num(((s.watchdog || {}).restarts || []).length)} recent</span></div> : null}
         </div>

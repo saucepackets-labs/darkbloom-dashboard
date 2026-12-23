@@ -1090,6 +1090,11 @@ def main():
                 con.close()
         except Exception as e:
             sys.stderr.write("pages.py: prompt cache: %r\n" % e)
+        try:                                     # a newer version of the dashboard on GitHub?
+            import updates
+            out["system"]["update"] = updates.current(now, os.path.join(DIR, "updates.json"))
+        except Exception as e:
+            sys.stderr.write("pages.py: updates: %r\n" % e)
     os.makedirs(OUT, exist_ok=True)
     # One file per page (written atomically so a page never reads half a file).
     for p in PAGES:

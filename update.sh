@@ -121,7 +121,7 @@ main() {
   git -C "$DIR" fetch -q origin main || die "couldn't fetch the new version (no network, or this Mac has no access to the repository); nothing changed"
   new=$(git -C "$DIR" rev-parse origin/main)
   [ "$new" = "$(git -C "$DIR" rev-parse HEAD)" ] && { say "Up to date: $(short HEAD)"; return; }
-  git -C "$DIR" merge-base --is-ancestor HEAD "$new" || die "main no longer contains the live version (history was rewritten); nothing changed"
+  git -C "$DIR" merge-base --is-ancestor HEAD "$new" || die "the code here has commits that are not on main (see \"Your own changes\" in README.md); nothing changed"
   say "New on GitHub:"; git -C "$DIR" log --format='  %h %s' "HEAD..$new"
   [ "${1:-}" = --check ] && return
   TMP=$(mktemp -d) || die "no temp folder"
