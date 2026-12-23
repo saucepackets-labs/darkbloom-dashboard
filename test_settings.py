@@ -135,6 +135,14 @@ class FirstMinutes(Base):
             self.assertEqual(collect.pay_before_install({"new_install": True, "before_install": note}, dict(tot, count=99000), 9), (True, note))
             self.assertEqual(collect.pay_before_install({"at": 1, "jobs_max": 5}, tot, 7), (False, None))  # an older install keeps its check
 
+    def test_the_install_note_survives_the_whole_run(self):       # run() once reused the name
+        import inspect
+        import re
+        import collect
+        body = inspect.getsource(collect.run)
+        for n in ("new_install", "before_install"):
+            self.assertEqual(len(re.findall(r"(?m)^\s*(?:\w+, *)*%s\b[^=\n(]*=[^=]" % n, body)), 1, n)
+
     def test_no_switch_line_is_not_a_switch(self):
         self.use({"sandbox": False})
         for extra, want in (("", 0), ("Model switch: loading x\n", 1), ("Model switch: serving; 0 unfinished\n", 0)):

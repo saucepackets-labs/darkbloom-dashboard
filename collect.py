@@ -360,9 +360,9 @@ def run():
     ph = read_json(P("pipeline-health.json"))
     ph = ph if isinstance(ph, dict) else {}
     earnings = earnings_state(ph.get("earnings"), earn_ok, earn_problem, now)
-    new, before = pay_before_install(ph, api_totals if earn_ok else None, now)
+    new_install, before_install = pay_before_install(ph, api_totals if earn_ok else None, now)
     # saved now, not only at the end, so this run's advisor sees it
-    write_json_atomic(P("pipeline-health.json"), dict(ph, earnings=earnings, new_install=new, before_install=before))
+    write_json_atomic(P("pipeline-health.json"), dict(ph, earnings=earnings, new_install=new_install, before_install=before_install))
 
     # 2. Provider status (parsed from `darkbloom status`)
     st = run_out([B, "status"], "status.txt")
@@ -800,8 +800,8 @@ def run():
         # sides are counted differently on purpose.
         if api_totals:
             n_ours, micro_ours = ours_counted(con)
-            gap_n = api_totals["count"] - n_ours - (before or {}).get("jobs", 0)
-            gap_micro = api_totals["micro_usd"] - micro_ours - (before or {}).get("micro_usd", 0)
+            gap_n = api_totals["count"] - n_ours - (before_install or {}).get("jobs", 0)
+            gap_micro = api_totals["micro_usd"] - micro_ours - (before_install or {}).get("micro_usd", 0)
             if gap_n > 0 or gap_micro > 0:
                 pay_gap = {"jobs": max(gap_n, 0), "usd": max(gap_micro, 0) / 1e6}
         # a database that holds far fewer jobs than the most it ever held was replaced or lost.
@@ -841,7 +841,7 @@ def run():
         data.update(macs=many, jobs_mine=cj_mine)
     write_json_atomic(P("data.json"), data)
     # for the advisor (next run, and the live server): the pipeline's own problems
-    write_json_atomic(P("pipeline-health.json"), {"at": now, "db_problem": db_problem, "pay_gap": pay_gap, "jobs_max": jobs_max, "earnings": earnings, "new_install": new, "before_install": before,
+    write_json_atomic(P("pipeline-health.json"), {"at": now, "db_problem": db_problem, "pay_gap": pay_gap, "jobs_max": jobs_max, "earnings": earnings, "new_install": new_install, "before_install": before_install,
                                                  "unpaid_problem": None if unpaid_ok else "The unpaid-jobs record can't be read, so the Unpaid jobs list is out of date"})
     # The unpaid-jobs list for the dashboard's "Unpaid jobs" card (kept out of data.json; it's large).
     if os.path.isdir(WEB) and unpaid_ok:
